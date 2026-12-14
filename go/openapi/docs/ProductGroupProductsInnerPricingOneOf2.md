@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **SubscriptionCadence** | [**ProductGroupProductsInnerPricingOneOf2SubscriptionCadence**](ProductGroupProductsInnerPricingOneOf2SubscriptionCadence.md) |  | 
 **Discount** | Pointer to [**NullableProductGroupProductsInnerPricingOneOfDiscount**](ProductGroupProductsInnerPricingOneOfDiscount.md) |  | [optional] 
 **IssuedSeparately** | Pointer to **bool** | When true, this product is billed on its own invoice instead of being combined with other products in the same contract. Defaults to false. | [optional] 
-**Seats** | Pointer to **int32** | The number of seats for this subscription product. | [optional] 
+**Seats** | Pointer to **NullableInt32** | The number of seats for this subscription product. | [optional] 
 
 ## Methods
 
@@ -175,6 +175,16 @@ SetSeats sets Seats field to given value.
 
 HasSeats returns a boolean if a field has been set.
 
+### SetSeatsNil
+
+`func (o *ProductGroupProductsInnerPricingOneOf2) SetSeatsNil(b bool)`
+
+ SetSeatsNil sets the value for Seats to be an explicit nil
+
+### UnsetSeats
+`func (o *ProductGroupProductsInnerPricingOneOf2) UnsetSeats()`
+
+UnsetSeats ensures that no value is present for Seats, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

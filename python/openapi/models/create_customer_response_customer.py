@@ -77,8 +77,8 @@ class CreateCustomerResponseCustomer(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['END_OF_MONTH', 'SAME_DAY', '15_DAYS', '30_DAYS', '45_DAYS', '60_DAYS', '90_DAYS', '180_DAYS']):
-            raise ValueError("must be one of enum values ('END_OF_MONTH', 'SAME_DAY', '15_DAYS', '30_DAYS', '45_DAYS', '60_DAYS', '90_DAYS', '180_DAYS')")
+        if value not in set(['END_OF_MONTH', 'SAME_DAY', '15_DAYS', '30_DAYS', '45_DAYS', '60_DAYS', '75_DAYS', '90_DAYS', '120_DAYS', '180_DAYS']):
+            raise ValueError("must be one of enum values ('END_OF_MONTH', 'SAME_DAY', '15_DAYS', '30_DAYS', '45_DAYS', '60_DAYS', '75_DAYS', '90_DAYS', '120_DAYS', '180_DAYS')")
         return value
 
     model_config = ConfigDict(

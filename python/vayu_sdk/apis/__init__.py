@@ -35,7 +35,8 @@ from .api_catalog_products import (CatalogProductsAPI, CreateCatalogProductReque
 from .api_product_consumptions import (GetProductConsumptionResponse,
                                        ProductConsumptionsAPI)
 from .api_customers import (GetCustomerProductsConsumptionsResponse,
-                            GetCustomerProductsConsumptionsByAliasResponse)
+                            GetCustomerProductsConsumptionsByAliasResponse,
+                            GetCustomerQuantitiesResponse, CustomerQuantity)
 from .api_cloud_usage_submission import (CloudUsageSubmissionAPI,
                                          SubmitCloudUsageRequest)
 from .api_customer_relations import (CreateCustomerRelationRequest,

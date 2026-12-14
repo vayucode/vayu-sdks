@@ -315,7 +315,9 @@ export enum DeleteCustomerResponseCustomerDueDaysEnum {
     _30Days = '30_DAYS',
     _45Days = '45_DAYS',
     _60Days = '60_DAYS',
+    _75Days = '75_DAYS',
     _90Days = '90_DAYS',
+    _120Days = '120_DAYS',
     _180Days = '180_DAYS'
 }
 

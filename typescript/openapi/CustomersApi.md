@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**getCustomerByName**](CustomersApi.md#getCustomerByName) | **GET** /customers/name/{name} | Get customer by name
 [**getCustomerProductsConsumptions**](CustomersApi.md#getCustomerProductsConsumptions) | **GET** /customers/products-consumptions/{customerId} | Get products consumptions by customer id
 [**getCustomerProductsConsumptionsByAlias**](CustomersApi.md#getCustomerProductsConsumptionsByAlias) | **GET** /customers/products-consumptions/alias/{alias} | Get products consumptions by customer alias
+[**getCustomerQuantities**](CustomersApi.md#getCustomerQuantities) | **GET** /customers/{customerId}/quantities | Get customer quantities
 [**getCustomerRelation**](CustomersApi.md#getCustomerRelation) | **GET** /customer-relations/{customerRelationId} | Get Customer relation
 [**listCustomers**](CustomersApi.md#listCustomers) | **GET** /customers | List Customers
 [**updateCustomer**](CustomersApi.md#updateCustomer) | **PUT** /customers/{customerId} | Update Customer
@@ -606,6 +607,64 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | response contains the products consumptions by the customer alias |  -  |
+**400** | Bad Request |  -  |
+**401** | Unauthorized |  -  |
+**404** | Not Found |  -  |
+**429** | Too Many Requests |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
+# **getCustomerQuantities**
+> GetCustomerQuantitiesResponse getCustomerQuantities()
+
+Use this endpoint to get the number of seats a customer is billed for in the current billing period of each subscription product whose seats are measured by a meter. The quantity is calculated live with the rule invoices use — the higher of the seats on the contract and the peak usage of the period so far — so it is up to date before the next invoice exists and after the invoice of the period was approved.
+
+### Example
+
+
+```typescript
+import { createConfiguration, CustomersApi } from '';
+import type { CustomersApiGetCustomerQuantitiesRequest } from '';
+
+const configuration = createConfiguration();
+const apiInstance = new CustomersApi(configuration);
+
+const request: CustomersApiGetCustomerQuantitiesRequest = {
+  
+  customerId: "62ECB020842930cc01FFCCfe",
+};
+
+const data = await apiInstance.getCustomerQuantities(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **customerId** | [**string**] |  | defaults to undefined
+
+
+### Return type
+
+**GetCustomerQuantitiesResponse**
+
+### Authorization
+
+[BearerAuthorizer](README.md#BearerAuthorizer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | response contains the quantities of the customer |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **404** | Not Found |  -  |

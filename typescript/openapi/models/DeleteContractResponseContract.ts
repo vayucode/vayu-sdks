@@ -11,13 +11,14 @@
  */
 
 import { ContractAttachmentInput } from '../models/ContractAttachmentInput';
+import { ContractPhase } from '../models/ContractPhase';
 import { ContractStatus } from '../models/ContractStatus';
 import { Currency } from '../models/Currency';
 import { CustomField } from '../models/CustomField';
 import { CustomFieldValue } from '../models/CustomFieldValue';
 import { ExternalCreditGrant } from '../models/ExternalCreditGrant';
+import { GetContractResponseContractProductsInner } from '../models/GetContractResponseContractProductsInner';
 import { ProductGroup } from '../models/ProductGroup';
-import { ProductGroupProductsInner } from '../models/ProductGroupProductsInner';
 import { HttpFile } from '../http/http';
 
 export class DeleteContractResponseContract {
@@ -52,7 +53,7 @@ export class DeleteContractResponseContract {
     /**
     * The products that the contract is associated with
     */
-    'products'?: Array<ProductGroupProductsInner>;
+    'products'?: Array<GetContractResponseContractProductsInner>;
     /**
     * Credit grants that fund credit pools for the customer under this contract. Each grant credits a pool identified by its creditProductId; usage products draw down those pools via consumesCreditProductIds.
     */
@@ -61,6 +62,10 @@ export class DeleteContractResponseContract {
     * Product groups are list of products that can be grouped as a single line item with shared settings like ERP settings, commitment settings, etc.
     */
     'productGroups'?: Array<ProductGroup>;
+    /**
+    * The phases of the contract in chronological order, each with the products as they stand in that phase. The first entry is the initial phase, which starts with the contract. Returned only by GET /contracts/{contractId}; ignored when creating a contract.
+    */
+    'phases'?: Array<ContractPhase>;
     /**
     * The name of the account manager of the contract
     */
@@ -154,7 +159,7 @@ export class DeleteContractResponseContract {
         {
             "name": "products",
             "baseName": "products",
-            "type": "Array<ProductGroupProductsInner>",
+            "type": "Array<GetContractResponseContractProductsInner>",
             "format": ""
         },
         {
@@ -167,6 +172,12 @@ export class DeleteContractResponseContract {
             "name": "productGroups",
             "baseName": "productGroups",
             "type": "Array<ProductGroup>",
+            "format": ""
+        },
+        {
+            "name": "phases",
+            "baseName": "phases",
+            "type": "Array<ContractPhase>",
             "format": ""
         },
         {

@@ -12,6 +12,10 @@ export * from '../models/Condition';
 export * from '../models/ConflictErrorResponse';
 export * from '../models/Contact';
 export * from '../models/ContractAttachmentInput';
+export * from '../models/ContractPhase';
+export * from '../models/ContractPhaseProduct';
+export * from '../models/ContractPhaseProductAllOfPricing';
+export * from '../models/ContractPhaseProductGroup';
 export * from '../models/ContractStatus';
 export * from '../models/CreateCatalogProductRequest';
 export * from '../models/CreateCatalogProductResponse';
@@ -46,6 +50,7 @@ export * from '../models/CustomFieldEntities';
 export * from '../models/CustomFieldValue';
 export * from '../models/CustomFieldValueTypes';
 export * from '../models/CustomerExternalIntegration';
+export * from '../models/CustomerQuantity';
 export * from '../models/CustomerRelationType';
 export * from '../models/CustomerSource';
 export * from '../models/CustomerStatus';
@@ -90,12 +95,14 @@ export * from '../models/GetCatalogProductResponse';
 export * from '../models/GetContractByIntegrationIdResponse';
 export * from '../models/GetContractResponse';
 export * from '../models/GetContractResponseContract';
+export * from '../models/GetContractResponseContractProductsInner';
 export * from '../models/GetCustomFieldResponse';
 export * from '../models/GetCustomerByIntegrationIdResponse';
 export * from '../models/GetCustomerByNameResponse';
 export * from '../models/GetCustomerByNameResponseCustomer';
 export * from '../models/GetCustomerProductsConsumptionsByAliasResponse';
 export * from '../models/GetCustomerProductsConsumptionsResponse';
+export * from '../models/GetCustomerQuantitiesResponse';
 export * from '../models/GetCustomerRelationResponse';
 export * from '../models/GetCustomerResponse';
 export * from '../models/GetEventResponse';
@@ -148,6 +155,7 @@ export * from '../models/PaymentInfo';
 export * from '../models/PaymentInfoDepositTo';
 export * from '../models/PaymentTerm';
 export * from '../models/Period';
+export * from '../models/PhaseType';
 export * from '../models/PlanBillingData';
 export * from '../models/PlanBillingDataInput';
 export * from '../models/PlanDuration';
@@ -250,11 +258,15 @@ import { Condition } from '../models/Condition';
 import { ConflictErrorResponse, ConflictErrorResponseTypeEnum  , ConflictErrorResponseCodeEnum     } from '../models/ConflictErrorResponse';
 import { Contact } from '../models/Contact';
 import { ContractAttachmentInput } from '../models/ContractAttachmentInput';
+import { ContractPhase         } from '../models/ContractPhase';
+import { ContractPhaseProduct                 } from '../models/ContractPhaseProduct';
+import { ContractPhaseProductAllOfPricingClass } from '../models/ContractPhaseProductAllOfPricing';
+import { ContractPhaseProductGroup } from '../models/ContractPhaseProductGroup';
 import { ContractStatus } from '../models/ContractStatus';
 import { CreateCatalogProductRequest } from '../models/CreateCatalogProductRequest';
 import { CreateCatalogProductResponse } from '../models/CreateCatalogProductResponse';
 import { CreateCatalogProductResponseCatalogProduct } from '../models/CreateCatalogProductResponseCatalogProduct';
-import { CreateContractRequest                      } from '../models/CreateContractRequest';
+import { CreateContractRequest                       } from '../models/CreateContractRequest';
 import { CreateContractResponse } from '../models/CreateContractResponse';
 import { CreateCustomFieldRequest   , CreateCustomFieldRequestIntegrationSourceEnum       } from '../models/CreateCustomFieldRequest';
 import { CreateCustomFieldResponse } from '../models/CreateCustomFieldResponse';
@@ -284,6 +296,7 @@ import { CustomFieldEntities } from '../models/CustomFieldEntities';
 import { CustomFieldValue } from '../models/CustomFieldValue';
 import { CustomFieldValueTypes } from '../models/CustomFieldValueTypes';
 import { CustomerExternalIntegration, CustomerExternalIntegrationTypeEnum     } from '../models/CustomerExternalIntegration';
+import { CustomerQuantity } from '../models/CustomerQuantity';
 import { CustomerRelationType } from '../models/CustomerRelationType';
 import { CustomerSource } from '../models/CustomerSource';
 import { CustomerStatus } from '../models/CustomerStatus';
@@ -291,7 +304,7 @@ import { DeductCreditsRequest } from '../models/DeductCreditsRequest';
 import { DeleteCatalogProductResponse } from '../models/DeleteCatalogProductResponse';
 import { DeleteCatalogProductResponseCatalogProduct } from '../models/DeleteCatalogProductResponseCatalogProduct';
 import { DeleteContractResponse } from '../models/DeleteContractResponse';
-import { DeleteContractResponseContract                          } from '../models/DeleteContractResponseContract';
+import { DeleteContractResponseContract                           } from '../models/DeleteContractResponseContract';
 import { DeleteCustomFieldResponse } from '../models/DeleteCustomFieldResponse';
 import { DeleteCustomFieldResponseCustomField   , DeleteCustomFieldResponseCustomFieldIntegrationSourceEnum           } from '../models/DeleteCustomFieldResponseCustomField';
 import { DeleteCustomerResponse } from '../models/DeleteCustomerResponse';
@@ -327,13 +340,15 @@ import { GetCatalogProductByNameResponseCatalogProduct } from '../models/GetCata
 import { GetCatalogProductResponse } from '../models/GetCatalogProductResponse';
 import { GetContractByIntegrationIdResponse } from '../models/GetContractByIntegrationIdResponse';
 import { GetContractResponse } from '../models/GetContractResponse';
-import { GetContractResponseContract                         } from '../models/GetContractResponseContract';
+import { GetContractResponseContract                          } from '../models/GetContractResponseContract';
+import { GetContractResponseContractProductsInner                } from '../models/GetContractResponseContractProductsInner';
 import { GetCustomFieldResponse } from '../models/GetCustomFieldResponse';
 import { GetCustomerByIntegrationIdResponse } from '../models/GetCustomerByIntegrationIdResponse';
 import { GetCustomerByNameResponse } from '../models/GetCustomerByNameResponse';
 import { GetCustomerByNameResponseCustomer                , GetCustomerByNameResponseCustomerDueDaysEnum               } from '../models/GetCustomerByNameResponseCustomer';
 import { GetCustomerProductsConsumptionsByAliasResponse } from '../models/GetCustomerProductsConsumptionsByAliasResponse';
 import { GetCustomerProductsConsumptionsResponse } from '../models/GetCustomerProductsConsumptionsResponse';
+import { GetCustomerQuantitiesResponse } from '../models/GetCustomerQuantitiesResponse';
 import { GetCustomerRelationResponse } from '../models/GetCustomerRelationResponse';
 import { GetCustomerResponse } from '../models/GetCustomerResponse';
 import { GetEventResponse } from '../models/GetEventResponse';
@@ -386,6 +401,7 @@ import { PaymentInfo           } from '../models/PaymentInfo';
 import { PaymentInfoDepositTo  , PaymentInfoDepositToIntegrationEnum   } from '../models/PaymentInfoDepositTo';
 import { PaymentTerm } from '../models/PaymentTerm';
 import { Period } from '../models/Period';
+import { PhaseType } from '../models/PhaseType';
 import { PlanBillingData         } from '../models/PlanBillingData';
 import { PlanBillingDataInput         } from '../models/PlanBillingDataInput';
 import { PlanDuration } from '../models/PlanDuration';
@@ -494,6 +510,7 @@ let enumsMap: Set<string> = new Set<string>([
     "CloudUsageResultStatusEnum",
     "ConflictErrorResponseTypeEnum",
     "ConflictErrorResponseCodeEnum",
+    "ContractPhaseProductAllOfPricingTypeEnum",
     "ContractStatus",
     "CreateCustomFieldRequestIntegrationSourceEnum",
     "CreateCustomFieldResponseCustomFieldIntegrationSourceEnum",
@@ -535,6 +552,7 @@ let enumsMap: Set<string> = new Set<string>([
     "PartnerSubmissionDetailStatusEnum",
     "PaymentInfoDepositToIntegrationEnum",
     "PaymentTerm",
+    "PhaseType",
     "PlanStatus",
     "ProductCloudProviderSettingsCloudProviderEnum",
     "ProductExternalIntegrationProviderEnum",
@@ -584,6 +602,10 @@ let typeMap: {[index: string]: any} = {
     "ConflictErrorResponse": ConflictErrorResponse,
     "Contact": Contact,
     "ContractAttachmentInput": ContractAttachmentInput,
+    "ContractPhase": ContractPhase,
+    "ContractPhaseProduct": ContractPhaseProduct,
+    "ContractPhaseProductAllOfPricing": ContractPhaseProductAllOfPricingClass,
+    "ContractPhaseProductGroup": ContractPhaseProductGroup,
     "CreateCatalogProductRequest": CreateCatalogProductRequest,
     "CreateCatalogProductResponse": CreateCatalogProductResponse,
     "CreateCatalogProductResponseCatalogProduct": CreateCatalogProductResponseCatalogProduct,
@@ -612,6 +634,7 @@ let typeMap: {[index: string]: any} = {
     "CustomField": CustomField,
     "CustomFieldValue": CustomFieldValue,
     "CustomerExternalIntegration": CustomerExternalIntegration,
+    "CustomerQuantity": CustomerQuantity,
     "DeductCreditsRequest": DeductCreditsRequest,
     "DeleteCatalogProductResponse": DeleteCatalogProductResponse,
     "DeleteCatalogProductResponseCatalogProduct": DeleteCatalogProductResponseCatalogProduct,
@@ -652,12 +675,14 @@ let typeMap: {[index: string]: any} = {
     "GetContractByIntegrationIdResponse": GetContractByIntegrationIdResponse,
     "GetContractResponse": GetContractResponse,
     "GetContractResponseContract": GetContractResponseContract,
+    "GetContractResponseContractProductsInner": GetContractResponseContractProductsInner,
     "GetCustomFieldResponse": GetCustomFieldResponse,
     "GetCustomerByIntegrationIdResponse": GetCustomerByIntegrationIdResponse,
     "GetCustomerByNameResponse": GetCustomerByNameResponse,
     "GetCustomerByNameResponseCustomer": GetCustomerByNameResponseCustomer,
     "GetCustomerProductsConsumptionsByAliasResponse": GetCustomerProductsConsumptionsByAliasResponse,
     "GetCustomerProductsConsumptionsResponse": GetCustomerProductsConsumptionsResponse,
+    "GetCustomerQuantitiesResponse": GetCustomerQuantitiesResponse,
     "GetCustomerRelationResponse": GetCustomerRelationResponse,
     "GetCustomerResponse": GetCustomerResponse,
     "GetEventResponse": GetEventResponse,

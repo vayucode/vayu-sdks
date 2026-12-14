@@ -554,6 +554,12 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/GetCustomerByIntegrationIdResponse"
+    GetCustomerQuantitiesResponse:
+      description: response contains the quantities of the customer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/GetCustomerQuantitiesResponse"
     GetContractByIntegrationIdResponse:
       description: Response contains the contract matching the provided integration id
       content:
@@ -1456,7 +1462,9 @@ components:
             - 30_DAYS
             - 45_DAYS
             - 60_DAYS
+            - 75_DAYS
             - 90_DAYS
+            - 120_DAYS
             - 180_DAYS
           description: The due days of the customer
         currency:
@@ -1600,7 +1608,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -1759,7 +1769,9 @@ components:
                   - 30_DAYS
                   - 45_DAYS
                   - 60_DAYS
+                  - 75_DAYS
                   - 90_DAYS
+                  - 120_DAYS
                   - 180_DAYS
                 description: The due days of the customer
               currency:
@@ -1924,7 +1936,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -2078,7 +2092,9 @@ components:
             - 30_DAYS
             - 45_DAYS
             - 60_DAYS
+            - 75_DAYS
             - 90_DAYS
+            - 120_DAYS
             - 180_DAYS
           description: The due days of the customer
         currency:
@@ -2221,7 +2237,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -2378,7 +2396,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -3122,6 +3142,7 @@ components:
                           contract. Defaults to false.
                       seats:
                         type: integer
+                        nullable: true
                         minimum: 0
                         description: The number of seats for this subscription product.
                     required:
@@ -3448,6 +3469,567 @@ components:
       required:
         - displayName
         - products
+    PhaseType:
+      type: string
+      nullable: true
+      enum:
+        - Standard
+        - RampUp
+        - GracePeriod
+        - FreeTrial
+        - PriceUpdate
+        - Milestone
+        - Renewal
+        - Upsell
+        - AnnualUplift
+        - Downsell
+      description: The type of the phase. Null for the initial phase.
+    ContractPhaseProduct:
+      allOf:
+        - type: object
+          properties:
+            displayName:
+              type: string
+              description: The display name of the product
+            description:
+              type: string
+              nullable: true
+              description: The description of the product
+            disableDescription:
+              type: boolean
+              nullable: true
+              description: Whether to disable the default description on generated line items
+            scheduling:
+              type: object
+              properties:
+                billingDay:
+                  type: integer
+                  minimum: 1
+                  maximum: 31
+                  default: 1
+                  description: The day of the month that the product is billed
+                duration:
+                  type: object
+                  properties:
+                    unit:
+                      type: string
+                      enum:
+                        - DAY
+                        - WEEK
+                        - MONTH
+                        - YEAR
+                      default: MONTH
+                    value:
+                      type: integer
+                      minimum: 0
+                      maximum: 1000
+                  required:
+                    - unit
+                    - value
+                  description: The duration of the product
+              required:
+                - duration
+              description: The scheduling of the product
+            pricing:
+              oneOf:
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - ONE_TIME
+                    price:
+                      type: number
+                      minimum: 0
+                    discount:
+                      type: object
+                      nullable: true
+                      properties:
+                        name:
+                          type: string
+                          minLength: 1
+                          description: The name of the discount. Will appear on the invoice.
+                        type:
+                          type: string
+                          enum:
+                            - FIXED
+                            - PERCENTAGE
+                          description: The type of discount — FIXED for a fixed amount, PERCENTAGE for a
+                            percentage-based discount.
+                        amount:
+                          type: number
+                          minimum: 0
+                          description: The discount amount. Interpreted as a currency amount for FIXED or
+                            a percentage for PERCENTAGE.
+                        recurring:
+                          type: integer
+                          minimum: 1
+                          description: The number of billing periods the discount applies for. If not
+                            provided, the discount recurs indefinitely.
+                      required:
+                        - name
+                        - type
+                        - amount
+                      description: An optional discount to apply to this product
+                    isCreditPurchase:
+                      type: boolean
+                      description: "Deprecated. Legacy prepaid-credit marker: sets a fixed Credit
+                        product type and prepayment, but does NOT fund a credit
+                        pool. For the credit pool system, use the contract-level
+                        creditGrants field instead. Defaults to false."
+                      deprecated: true
+                    issuedSeparately:
+                      type: boolean
+                      description: When true, this product is billed on its own invoice instead of
+                        being combined with other products in the same contract.
+                        Defaults to false.
+                  required:
+                    - type
+                    - price
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - CONTRACT_TERMS
+                    price:
+                      type: number
+                      minimum: 0
+                    quantity:
+                      type: integer
+                      minimum: 0
+                      description: The number of units this term is charged for. When set, `price` is
+                        the rate per unit and the term is worth price x
+                        quantity. Leave unset for a flat fee.
+                    installments:
+                      type: array
+                      nullable: true
+                      items:
+                        type: object
+                        properties:
+                          installmentDate:
+                            type: string
+                            format: date-time
+                          amount:
+                            type: number
+                            minimum: 0
+                        required:
+                          - installmentDate
+                          - amount
+                    discount:
+                      type: object
+                      nullable: true
+                      properties:
+                        name:
+                          type: string
+                          minLength: 1
+                          description: The name of the discount. Will appear on the invoice.
+                        type:
+                          type: string
+                          enum:
+                            - FIXED
+                            - PERCENTAGE
+                          description: The type of discount — FIXED for a fixed amount, PERCENTAGE for a
+                            percentage-based discount.
+                        amount:
+                          type: number
+                          minimum: 0
+                          description: The discount amount. Interpreted as a currency amount for FIXED or
+                            a percentage for PERCENTAGE.
+                        recurring:
+                          type: integer
+                          minimum: 1
+                          description: The number of billing periods the discount applies for. If not
+                            provided, the discount recurs indefinitely.
+                      required:
+                        - name
+                        - type
+                        - amount
+                      description: An optional discount to apply to this product
+                  required:
+                    - type
+                    - price
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - SUBSCRIPTION
+                    price:
+                      type: number
+                      minimum: 0
+                    subscriptionCadence:
+                      type: object
+                      properties:
+                        unit:
+                          type: string
+                          enum:
+                            - DAY
+                            - WEEK
+                            - MONTH
+                            - YEAR
+                          default: MONTH
+                        value:
+                          type: integer
+                          minimum: 0
+                          maximum: 1000
+                      required:
+                        - unit
+                        - value
+                    discount:
+                      type: object
+                      nullable: true
+                      properties:
+                        name:
+                          type: string
+                          minLength: 1
+                          description: The name of the discount. Will appear on the invoice.
+                        type:
+                          type: string
+                          enum:
+                            - FIXED
+                            - PERCENTAGE
+                          description: The type of discount — FIXED for a fixed amount, PERCENTAGE for a
+                            percentage-based discount.
+                        amount:
+                          type: number
+                          minimum: 0
+                          description: The discount amount. Interpreted as a currency amount for FIXED or
+                            a percentage for PERCENTAGE.
+                        recurring:
+                          type: integer
+                          minimum: 1
+                          description: The number of billing periods the discount applies for. If not
+                            provided, the discount recurs indefinitely.
+                      required:
+                        - name
+                        - type
+                        - amount
+                      description: An optional discount to apply to this product
+                    issuedSeparately:
+                      type: boolean
+                      description: When true, this product is billed on its own invoice instead of
+                        being combined with other products in the same contract.
+                        Defaults to false.
+                    seats:
+                      type: integer
+                      nullable: true
+                      minimum: 0
+                      description: The number of seats for this subscription product.
+                  required:
+                    - type
+                    - price
+                    - subscriptionCadence
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - TIERED
+                    tiers:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          fromInclusive:
+                            type: number
+                            minimum: 0
+                          toExclusive:
+                            type: number
+                            nullable: true
+                            minimum: 0
+                          rate:
+                            type: number
+                            nullable: true
+                            minimum: 0
+                          flatFee:
+                            type: number
+                            nullable: true
+                            minimum: 0
+                          packageSize:
+                            type: number
+                            nullable: true
+                            minimum: 0
+                        required:
+                          - fromInclusive
+                    subscriptionCadence:
+                      type: object
+                      nullable: true
+                      properties:
+                        unit:
+                          type: string
+                          enum:
+                            - DAY
+                            - WEEK
+                            - MONTH
+                            - YEAR
+                          default: MONTH
+                        value:
+                          type: integer
+                          minimum: 0
+                          maximum: 1000
+                      required:
+                        - unit
+                        - value
+                    autoUpgrade:
+                      type: boolean
+                      nullable: true
+                    prorate:
+                      type: boolean
+                      nullable: true
+                    isRevShare:
+                      type: boolean
+                      nullable: true
+                    baseAmount:
+                      type: number
+                      nullable: true
+                      minimum: 0
+                    usageReset:
+                      $ref: "#/components/schemas/ExternalUsageReset"
+                  required:
+                    - type
+                    - tiers
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - PER_UNIT
+                    price:
+                      type: number
+                      minimum: 0
+                    chunkSize:
+                      type: number
+                      nullable: true
+                      minimum: 0
+                      exclusiveMinimum: true
+                    usageReset:
+                      $ref: "#/components/schemas/ExternalUsageReset"
+                    baseAmount:
+                      type: number
+                      nullable: true
+                      minimum: 0
+                  required:
+                    - type
+                    - price
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - FIXED_DEDUCTION
+                    amountToDeduct:
+                      type: number
+                      minimum: 0
+                      description: The fixed amount to deduct
+                    installments:
+                      type: integer
+                      minimum: 0
+                      description: The number of installments to spread the deduction over
+                  required:
+                    - type
+                    - amountToDeduct
+                - type: object
+                  properties:
+                    type:
+                      type: string
+                      enum:
+                        - PERCENTAGE_DEDUCTION
+                    percentageToDeduct:
+                      type: number
+                      minimum: 0
+                      description: The percentage to deduct
+                    installments:
+                      type: integer
+                      minimum: 0
+                      description: The number of installments to spread the deduction over
+                  required:
+                    - type
+                    - percentageToDeduct
+              description: The pricing of the product
+            catalogProductId:
+              type: string
+              nullable: true
+              description: The id of the a product from the catalog to connect the contract
+                product to
+            productErpId:
+              type: string
+              nullable: true
+              description: The id of the product in NetSuite ERP
+            nsClass:
+              type: string
+              nullable: true
+              description: The class of the product in NetSuite ERP
+            nsClassId:
+              type: string
+              nullable: true
+              description: The id of the class of the product in NetSuite ERP
+            externalIntegrations:
+              type: array
+              nullable: true
+              items:
+                $ref: "#/components/schemas/ProductExternalIntegration"
+              description: Links the product to matching products in V3 integrations (e.g.
+                Paddle). For each entry, the product is linked to that external
+                integration after the contract is created, so invoices for this
+                product are exported to it. At most one entry per provider.
+                Currently only Paddle is supported.
+            commitment:
+              type: object
+              nullable: true
+              properties:
+                units:
+                  type: number
+                  minimum: 0
+                  description: Units to commit the customer for
+                price:
+                  type: number
+                  nullable: true
+                  minimum: 0
+                  description: Price to charge the customer for the committed units
+                type:
+                  type: string
+                  enum:
+                    - PRICE
+                    - UNITS
+                  default: UNITS
+                  description: The type of commitment. UNITS means the commitment amount is in
+                    units, PRICE means it is a monetary value. Defaults to
+                    UNITS.
+                scheduling:
+                  type: object
+                  nullable: true
+                  properties:
+                    billingDay:
+                      type: integer
+                      minimum: 1
+                      maximum: 31
+                      default: 1
+                      description: The day of the month for the commitment scheduling
+                    duration:
+                      type: object
+                      properties:
+                        unit:
+                          type: string
+                          enum:
+                            - DAY
+                            - WEEK
+                            - MONTH
+                            - YEAR
+                          default: MONTH
+                        value:
+                          type: integer
+                          minimum: 0
+                          maximum: 1000
+                      required:
+                        - unit
+                        - value
+                      description: The duration of the commitment scheduling cycle. Unit must be MONTH
+                        or YEAR.
+                  required:
+                    - duration
+                  description: Scheduling for recurring commitment. Duration unit must be MONTH or
+                    YEAR.
+                overageStrategy:
+                  $ref: "#/components/schemas/ExternalOverageStrategy"
+              required:
+                - units
+              description: The commitment of the product
+            paymentTerm:
+              $ref: "#/components/schemas/PaymentTerm"
+            isCalendarAligned:
+              type: boolean
+              description: Whether the invoicing period should be calendar aligned. If not
+                provided, it will default to false. ONE_TIME and
+                COMMERCIAL_TERMS pricing models cannot be calendar aligned. This
+                field is ignored if the product is part of a ProductGroup.
+            cloudProviderSettings:
+              $ref: "#/components/schemas/ProductCloudProviderSettings"
+            consumesCreditProductIds:
+              type: array
+              nullable: true
+              items:
+                type: string
+                pattern: ^[0-9a-fA-F]{24}$
+              description: IDs of credit products whose pools are drawn down when this usage
+                product is invoiced. Each ID matches the creditProductId of a
+                credit grant on the same contract that funds the pool. Pools are
+                drawn in the order listed. If omitted, no credits are applied
+                and the product is billed at full price. Not supported inside
+                productGroups.
+          required:
+            - displayName
+            - scheduling
+            - pricing
+        - type: object
+          properties:
+            productId:
+              type: string
+              pattern: ^[0-9a-fA-F]{24}$
+              description: The id of the contract product. It stays the same across the phases
+                of a contract.
+          required:
+            - productId
+    ContractPhaseProductGroup:
+      allOf:
+        - $ref: "#/components/schemas/ProductGroup"
+        - type: object
+          properties:
+            productId:
+              type: string
+              pattern: ^[0-9a-fA-F]{24}$
+              description: The id of the contract product. It stays the same across the phases
+                of a contract.
+          required:
+            - productId
+    ContractPhase:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+          pattern: ^[0-9a-fA-F]{24}$
+          description: The id of the phase. Null for the initial phase, which starts with
+            the contract.
+        name:
+          type: string
+          nullable: true
+          description: The name of the phase. Null for the initial phase and for phases
+            without a name.
+        label:
+          $ref: "#/components/schemas/PhaseType"
+        startDate:
+          type: string
+          description: The date the terms of the phase take effect
+          format: date-time
+        endDate:
+          type: string
+          nullable: true
+          description: "The last moment the terms of the phase apply: right before the
+            next phase starts, or the end date of the contract for the last
+            phase"
+          format: date-time
+        isCurrent:
+          type: boolean
+          description: Whether the phase is the one in effect now
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContractPhaseProduct"
+          description: The products of the contract as they stand in this phase
+        productGroups:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContractPhaseProductGroup"
+          description: The product groups of the contract as they stand in this phase
+      required:
+        - id
+        - name
+        - label
+        - startDate
+        - isCurrent
+        - products
+        - productGroups
     ContractStatus:
       type: string
       enum:
@@ -3745,6 +4327,7 @@ components:
                               contract. Defaults to false.
                           seats:
                             type: integer
+                            nullable: true
                             minimum: 0
                             description: The number of seats for this subscription product.
                         required:
@@ -4010,6 +4593,15 @@ components:
               description: Product groups are list of products that can be grouped as a single
                 line item with shared settings like ERP settings, commitment
                 settings, etc.
+            phases:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractPhase"
+              description: The phases of the contract in chronological order, each with the
+                products as they stand in that phase. The first entry is the
+                initial phase, which starts with the contract. Returned only by
+                GET /contracts/{contractId}; ignored when creating a contract.
+              readOnly: true
             accountManager:
               type: string
               nullable: true
@@ -4352,6 +4944,7 @@ components:
                               contract. Defaults to false.
                           seats:
                             type: integer
+                            nullable: true
                             minimum: 0
                             description: The number of seats for this subscription product.
                         required:
@@ -4617,6 +5210,15 @@ components:
               description: Product groups are list of products that can be grouped as a single
                 line item with shared settings like ERP settings, commitment
                 settings, etc.
+            phases:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractPhase"
+              description: The phases of the contract in chronological order, each with the
+                products as they stand in that phase. The first entry is the
+                initial phase, which starts with the contract. Returned only by
+                GET /contracts/{contractId}; ignored when creating a contract.
+              readOnly: true
             accountManager:
               type: string
               nullable: true
@@ -4959,6 +5561,7 @@ components:
                           contract. Defaults to false.
                       seats:
                         type: integer
+                        nullable: true
                         minimum: 0
                         description: The number of seats for this subscription product.
                     required:
@@ -5224,6 +5827,15 @@ components:
           description: Product groups are list of products that can be grouped as a single
             line item with shared settings like ERP settings, commitment
             settings, etc.
+        phases:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContractPhase"
+          description: The phases of the contract in chronological order, each with the
+            products as they stand in that phase. The first entry is the initial
+            phase, which starts with the contract. Returned only by GET
+            /contracts/{contractId}; ignored when creating a contract.
+          readOnly: true
         accountManager:
           type: string
           nullable: true
@@ -5553,6 +6165,7 @@ components:
                               contract. Defaults to false.
                           seats:
                             type: integer
+                            nullable: true
                             minimum: 0
                             description: The number of seats for this subscription product.
                         required:
@@ -5818,6 +6431,15 @@ components:
               description: Product groups are list of products that can be grouped as a single
                 line item with shared settings like ERP settings, commitment
                 settings, etc.
+            phases:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractPhase"
+              description: The phases of the contract in chronological order, each with the
+                products as they stand in that phase. The first entry is the
+                initial phase, which starts with the contract. Returned only by
+                GET /contracts/{contractId}; ignored when creating a contract.
+              readOnly: true
             accountManager:
               type: string
               nullable: true
@@ -8559,10 +9181,21 @@ components:
       type: string
       enum:
         - AnonymousCustomer
+        - CustomerUpdated
+        - CustomerDeleted
         - Overage
         - UpcomingRenewal
         - ContractExpired
+        - ContractUpdated
+        - ContractDeleted
+        - ContractRenewed
+        - ContractExtended
         - InvoiceApproved
+        - InvoiceCreated
+        - InvoiceDeleted
+        - InvoiceReviewStatusChanged
+        - InvoiceSynced
+        - InvoiceUpdated
         - CustomerPortalLinkSent
         - NewCustomerWithoutContract
         - MonthEndReport
@@ -8579,6 +9212,8 @@ components:
         - CreditPoolThresholdCrossed
         - CreditPoolIncreased
         - PaymentFailed
+        - PaymentCreated
+        - InvoicePartiallyPaid
         - CustomerCreated
         - ContractCreated
         - InvoiceIssueDateArrived
@@ -8714,7 +9349,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -8935,7 +9572,9 @@ components:
                 - 30_DAYS
                 - 45_DAYS
                 - 60_DAYS
+                - 75_DAYS
                 - 90_DAYS
+                - 120_DAYS
                 - 180_DAYS
               description: The due days of the customer
             currency:
@@ -8986,6 +9625,64 @@ components:
             - id
             - createdAt
             - updatedAt
+    CustomerQuantity:
+      type: object
+      properties:
+        contractId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: The id of the contract the product is a part of
+        contractCrmId:
+          type: string
+          nullable: true
+          description: The id of the contract in the CRM system, for example the id of the
+            HubSpot deal it was imported from. Currently read from HubSpot only;
+            null for a contract that was not imported from it.
+        productId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+          description: The id of the product on the contract. Tells apart two products of
+            a contract that have the same name.
+        productName:
+          type: string
+          description: The name of the product in the current phase of the contract, or
+            the name of its pricing when the product has no name
+          example: Appraisals
+        quantity:
+          type: number
+          description: "The number of seats the current billing period is billed for: the
+            higher of the seats the contract states and the usage of the period
+            so far. The usage is aggregated from the daily measurements with the
+            operator of the meter that measures the product and rounded up."
+          example: 75
+        periodStart:
+          type: string
+          description: The start of the current billing period of the product
+          format: date-time
+        periodEnd:
+          type: string
+          description: The end of the current billing period of the product
+          format: date-time
+      required:
+        - contractId
+        - contractCrmId
+        - productId
+        - productName
+        - quantity
+        - periodStart
+        - periodEnd
+    GetCustomerQuantitiesResponse:
+      type: object
+      properties:
+        quantities:
+          type: array
+          items:
+            $ref: "#/components/schemas/CustomerQuantity"
+          description: One entry for each product of an active contract of the customer
+            that bills seats measured by a meter. Empty when the customer has
+            none.
+      required:
+        - quantities
     GetContractByIntegrationIdResponse:
       type: object
       properties:
@@ -9255,6 +9952,7 @@ components:
                               contract. Defaults to false.
                           seats:
                             type: integer
+                            nullable: true
                             minimum: 0
                             description: The number of seats for this subscription product.
                         required:
@@ -9520,6 +10218,15 @@ components:
               description: Product groups are list of products that can be grouped as a single
                 line item with shared settings like ERP settings, commitment
                 settings, etc.
+            phases:
+              type: array
+              items:
+                $ref: "#/components/schemas/ContractPhase"
+              description: The phases of the contract in chronological order, each with the
+                products as they stand in that phase. The first entry is the
+                initial phase, which starts with the contract. Returned only by
+                GET /contracts/{contractId}; ignored when creating a contract.
+              readOnly: true
             accountManager:
               type: string
               nullable: true
@@ -9862,6 +10569,7 @@ components:
                                 contract. Defaults to false.
                             seats:
                               type: integer
+                              nullable: true
                               minimum: 0
                               description: The number of seats for this subscription product.
                           required:
@@ -10128,6 +10836,16 @@ components:
                 description: Product groups are list of products that can be grouped as a single
                   line item with shared settings like ERP settings, commitment
                   settings, etc.
+              phases:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContractPhase"
+                description: The phases of the contract in chronological order, each with the
+                  products as they stand in that phase. The first entry is the
+                  initial phase, which starts with the contract. Returned only
+                  by GET /contracts/{contractId}; ignored when creating a
+                  contract.
+                readOnly: true
               accountManager:
                 type: string
                 nullable: true
@@ -13818,6 +14536,60 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/GetCustomerByIntegrationIdResponse"
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnauthorizedErrorResponse"
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundErrorResponse"
+        "429":
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RateLimitErrorResponse"
+        "500":
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalServerErrorResponse"
+  /customers/{customerId}/quantities:
+    get:
+      tags:
+        - customers
+      operationId: getCustomerQuantities
+      description: Use this endpoint to get the number of seats a customer is billed
+        for in the current billing period of each subscription product whose
+        seats are measured by a meter. The quantity is calculated live with the
+        rule invoices use — the higher of the seats on the contract and the peak
+        usage of the period so far — so it is up to date before the next invoice
+        exists and after the invoice of the period was approved.
+      summary: Get customer quantities
+      security:
+        - BearerAuthorizer: []
+      x-required-scope: vayu.customers.read
+      parameters:
+        - schema:
+            $ref: "#/components/schemas/CustomerId"
+          required: true
+          in: path
+          name: customerId
+      responses:
+        "200":
+          $ref: "#/components/responses/GetCustomerQuantitiesResponse"
         "400":
           description: Bad Request
           content:

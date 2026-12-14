@@ -16,6 +16,10 @@ import { Condition } from '../models/Condition';
 import { ConflictErrorResponse } from '../models/ConflictErrorResponse';
 import { Contact } from '../models/Contact';
 import { ContractAttachmentInput } from '../models/ContractAttachmentInput';
+import { ContractPhase } from '../models/ContractPhase';
+import { ContractPhaseProduct } from '../models/ContractPhaseProduct';
+import { ContractPhaseProductAllOfPricing } from '../models/ContractPhaseProductAllOfPricing';
+import { ContractPhaseProductGroup } from '../models/ContractPhaseProductGroup';
 import { ContractStatus } from '../models/ContractStatus';
 import { CreateCatalogProductRequest } from '../models/CreateCatalogProductRequest';
 import { CreateCatalogProductResponse } from '../models/CreateCatalogProductResponse';
@@ -50,6 +54,7 @@ import { CustomFieldEntities } from '../models/CustomFieldEntities';
 import { CustomFieldValue } from '../models/CustomFieldValue';
 import { CustomFieldValueTypes } from '../models/CustomFieldValueTypes';
 import { CustomerExternalIntegration } from '../models/CustomerExternalIntegration';
+import { CustomerQuantity } from '../models/CustomerQuantity';
 import { CustomerRelationType } from '../models/CustomerRelationType';
 import { CustomerSource } from '../models/CustomerSource';
 import { CustomerStatus } from '../models/CustomerStatus';
@@ -94,12 +99,14 @@ import { GetCatalogProductResponse } from '../models/GetCatalogProductResponse';
 import { GetContractByIntegrationIdResponse } from '../models/GetContractByIntegrationIdResponse';
 import { GetContractResponse } from '../models/GetContractResponse';
 import { GetContractResponseContract } from '../models/GetContractResponseContract';
+import { GetContractResponseContractProductsInner } from '../models/GetContractResponseContractProductsInner';
 import { GetCustomFieldResponse } from '../models/GetCustomFieldResponse';
 import { GetCustomerByIntegrationIdResponse } from '../models/GetCustomerByIntegrationIdResponse';
 import { GetCustomerByNameResponse } from '../models/GetCustomerByNameResponse';
 import { GetCustomerByNameResponseCustomer } from '../models/GetCustomerByNameResponseCustomer';
 import { GetCustomerProductsConsumptionsByAliasResponse } from '../models/GetCustomerProductsConsumptionsByAliasResponse';
 import { GetCustomerProductsConsumptionsResponse } from '../models/GetCustomerProductsConsumptionsResponse';
+import { GetCustomerQuantitiesResponse } from '../models/GetCustomerQuantitiesResponse';
 import { GetCustomerRelationResponse } from '../models/GetCustomerRelationResponse';
 import { GetCustomerResponse } from '../models/GetCustomerResponse';
 import { GetEventResponse } from '../models/GetEventResponse';
@@ -152,6 +159,7 @@ import { PaymentInfo } from '../models/PaymentInfo';
 import { PaymentInfoDepositTo } from '../models/PaymentInfoDepositTo';
 import { PaymentTerm } from '../models/PaymentTerm';
 import { Period } from '../models/Period';
+import { PhaseType } from '../models/PhaseType';
 import { PlanBillingData } from '../models/PlanBillingData';
 import { PlanBillingDataInput } from '../models/PlanBillingDataInput';
 import { PlanDuration } from '../models/PlanDuration';
@@ -1561,6 +1569,39 @@ export class ObservableCustomersApi {
      */
     public getCustomerProductsConsumptionsByAlias(alias: string, _options?: Configuration): Observable<GetCustomerProductsConsumptionsByAliasResponse> {
         return this.getCustomerProductsConsumptionsByAliasWithHttpInfo(alias, _options).pipe(map((apiResponse: HttpInfo<GetCustomerProductsConsumptionsByAliasResponse>) => apiResponse.data));
+    }
+
+    /**
+     * Use this endpoint to get the number of seats a customer is billed for in the current billing period of each subscription product whose seats are measured by a meter. The quantity is calculated live with the rule invoices use — the higher of the seats on the contract and the peak usage of the period so far — so it is up to date before the next invoice exists and after the invoice of the period was approved.
+     * Get customer quantities
+     * @param customerId
+     */
+    public getCustomerQuantitiesWithHttpInfo(customerId: string, _options?: Configuration): Observable<HttpInfo<GetCustomerQuantitiesResponse>> {
+        const requestContextPromise = this.requestFactory.getCustomerQuantities(customerId, _options);
+
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of this.configuration.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => this.configuration.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of this.configuration.middleware) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.getCustomerQuantitiesWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Use this endpoint to get the number of seats a customer is billed for in the current billing period of each subscription product whose seats are measured by a meter. The quantity is calculated live with the rule invoices use — the higher of the seats on the contract and the peak usage of the period so far — so it is up to date before the next invoice exists and after the invoice of the period was approved.
+     * Get customer quantities
+     * @param customerId
+     */
+    public getCustomerQuantities(customerId: string, _options?: Configuration): Observable<GetCustomerQuantitiesResponse> {
+        return this.getCustomerQuantitiesWithHttpInfo(customerId, _options).pipe(map((apiResponse: HttpInfo<GetCustomerQuantitiesResponse>) => apiResponse.data));
     }
 
     /**

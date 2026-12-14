@@ -5,13 +5,35 @@
 
 * `ANONYMOUSCUSTOMER` (value: `'AnonymousCustomer'`)
 
+* `CUSTOMERUPDATED` (value: `'CustomerUpdated'`)
+
+* `CUSTOMERDELETED` (value: `'CustomerDeleted'`)
+
 * `OVERAGE` (value: `'Overage'`)
 
 * `UPCOMINGRENEWAL` (value: `'UpcomingRenewal'`)
 
 * `CONTRACTEXPIRED` (value: `'ContractExpired'`)
 
+* `CONTRACTUPDATED` (value: `'ContractUpdated'`)
+
+* `CONTRACTDELETED` (value: `'ContractDeleted'`)
+
+* `CONTRACTRENEWED` (value: `'ContractRenewed'`)
+
+* `CONTRACTEXTENDED` (value: `'ContractExtended'`)
+
 * `INVOICEAPPROVED` (value: `'InvoiceApproved'`)
+
+* `INVOICECREATED` (value: `'InvoiceCreated'`)
+
+* `INVOICEDELETED` (value: `'InvoiceDeleted'`)
+
+* `INVOICEREVIEWSTATUSCHANGED` (value: `'InvoiceReviewStatusChanged'`)
+
+* `INVOICESYNCED` (value: `'InvoiceSynced'`)
+
+* `INVOICEUPDATED` (value: `'InvoiceUpdated'`)
 
 * `CUSTOMERPORTALLINKSENT` (value: `'CustomerPortalLinkSent'`)
 
@@ -44,6 +66,10 @@
 * `CREDITPOOLINCREASED` (value: `'CreditPoolIncreased'`)
 
 * `PAYMENTFAILED` (value: `'PaymentFailed'`)
+
+* `PAYMENTCREATED` (value: `'PaymentCreated'`)
+
+* `INVOICEPARTIALLYPAID` (value: `'InvoicePartiallyPaid'`)
 
 * `CUSTOMERCREATED` (value: `'CustomerCreated'`)
 
