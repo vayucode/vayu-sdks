@@ -108,6 +108,7 @@ Class | Method | HTTP request | Description
 *CustomFieldsAPI* | [**ListCustomFields**](docs/CustomFieldsAPI.md#listcustomfields) | **Get** /customFields | List Custom fields
 *CustomFieldsAPI* | [**UpdateCustomField**](docs/CustomFieldsAPI.md#updatecustomfield) | **Put** /customFields/{customFieldId} | Update Custom field
 *CustomersAPI* | [**CreateCustomer**](docs/CustomersAPI.md#createcustomer) | **Post** /customers | Create Customer
+*CustomersAPI* | [**CreateCustomerPortalLink**](docs/CustomersAPI.md#createcustomerportallink) | **Post** /customers/{customerId}/portal-link | Get a customer portal link
 *CustomersAPI* | [**CreateCustomerRelation**](docs/CustomersAPI.md#createcustomerrelation) | **Post** /customer-relations | Create Customer relation
 *CustomersAPI* | [**DeleteCustomer**](docs/CustomersAPI.md#deletecustomer) | **Delete** /customers/{customerId} | Delete Customer
 *CustomersAPI* | [**GetCustomer**](docs/CustomersAPI.md#getcustomer) | **Get** /customers/{customerId} | Get Customer
@@ -188,6 +189,7 @@ Class | Method | HTTP request | Description
  - [CreateCustomFieldRequest](docs/CreateCustomFieldRequest.md)
  - [CreateCustomFieldResponse](docs/CreateCustomFieldResponse.md)
  - [CreateCustomFieldResponseCustomField](docs/CreateCustomFieldResponseCustomField.md)
+ - [CreateCustomerPortalLinkResponse](docs/CreateCustomerPortalLinkResponse.md)
  - [CreateCustomerRelationRequest](docs/CreateCustomerRelationRequest.md)
  - [CreateCustomerRelationResponse](docs/CreateCustomerRelationResponse.md)
  - [CreateCustomerRelationResponseCustomerRelation](docs/CreateCustomerRelationResponseCustomerRelation.md)

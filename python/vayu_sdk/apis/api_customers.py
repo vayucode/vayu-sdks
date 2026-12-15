@@ -19,6 +19,7 @@ from openapi.models.get_customer_products_consumptions_response import GetCustom
 from openapi.models.get_customer_products_consumptions_by_alias_response import GetCustomerProductsConsumptionsByAliasResponse
 from openapi.models.get_customer_quantities_response import GetCustomerQuantitiesResponse
 from openapi.models.customer_quantity import CustomerQuantity
+from openapi.models.create_customer_portal_link_response import CreateCustomerPortalLinkResponse
 from openapi.models.get_customer_by_name_response import GetCustomerByNameResponse
 from openapi.models.get_customer_by_integration_id_response import GetCustomerByIntegrationIdResponse
 from openapi.models.integration_type import IntegrationType
@@ -74,6 +75,9 @@ class CustomersAPI:
 
     def get_quantities(self, customer_id: str):
         return self.__client.get_customer_quantities(customer_id=customer_id)
+
+    def create_portal_link(self, customer_id: str):
+        return self.__client.create_customer_portal_link(customer_id=customer_id)
 
     def get_by_name(self, name: str):
         return self.__client.get_customer_by_name(name=name)

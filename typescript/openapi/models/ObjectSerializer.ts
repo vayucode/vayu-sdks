@@ -25,6 +25,7 @@ export * from '../models/CreateContractResponse';
 export * from '../models/CreateCustomFieldRequest';
 export * from '../models/CreateCustomFieldResponse';
 export * from '../models/CreateCustomFieldResponseCustomField';
+export * from '../models/CreateCustomerPortalLinkResponse';
 export * from '../models/CreateCustomerRelationRequest';
 export * from '../models/CreateCustomerRelationResponse';
 export * from '../models/CreateCustomerRelationResponseCustomerRelation';
@@ -271,6 +272,7 @@ import { CreateContractResponse } from '../models/CreateContractResponse';
 import { CreateCustomFieldRequest   , CreateCustomFieldRequestIntegrationSourceEnum       } from '../models/CreateCustomFieldRequest';
 import { CreateCustomFieldResponse } from '../models/CreateCustomFieldResponse';
 import { CreateCustomFieldResponseCustomField   , CreateCustomFieldResponseCustomFieldIntegrationSourceEnum          } from '../models/CreateCustomFieldResponseCustomField';
+import { CreateCustomerPortalLinkResponse } from '../models/CreateCustomerPortalLinkResponse';
 import { CreateCustomerRelationRequest    } from '../models/CreateCustomerRelationRequest';
 import { CreateCustomerRelationResponse } from '../models/CreateCustomerRelationResponse';
 import { CreateCustomerRelationResponseCustomerRelation       } from '../models/CreateCustomerRelationResponseCustomerRelation';
@@ -614,6 +616,7 @@ let typeMap: {[index: string]: any} = {
     "CreateCustomFieldRequest": CreateCustomFieldRequest,
     "CreateCustomFieldResponse": CreateCustomFieldResponse,
     "CreateCustomFieldResponseCustomField": CreateCustomFieldResponseCustomField,
+    "CreateCustomerPortalLinkResponse": CreateCustomerPortalLinkResponse,
     "CreateCustomerRelationRequest": CreateCustomerRelationRequest,
     "CreateCustomerRelationResponse": CreateCustomerRelationResponse,
     "CreateCustomerRelationResponseCustomerRelation": CreateCustomerRelationResponseCustomerRelation,

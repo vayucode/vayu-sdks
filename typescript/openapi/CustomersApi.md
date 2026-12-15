@@ -5,6 +5,7 @@ All URIs are relative to *https://connect.withvayu.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createCustomer**](CustomersApi.md#createCustomer) | **POST** /customers | Create Customer
+[**createCustomerPortalLink**](CustomersApi.md#createCustomerPortalLink) | **POST** /customers/{customerId}/portal-link | Get a customer portal link
 [**createCustomerRelation**](CustomersApi.md#createCustomerRelation) | **POST** /customer-relations | Create Customer relation
 [**deleteCustomer**](CustomersApi.md#deleteCustomer) | **DELETE** /customers/{customerId} | Delete Customer
 [**getCustomer**](CustomersApi.md#getCustomer) | **GET** /customers/{customerId} | Get Customer
@@ -140,6 +141,64 @@ Name | Type | Description  | Notes
 **200** | RequestSuccess |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
+**429** | Too Many Requests |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
+# **createCustomerPortalLink**
+> CreateCustomerPortalLinkResponse createCustomerPortalLink()
+
+Use this endpoint to get the link to a customer\'s portal.     The link opens the customer portal without a login.     Repeated calls return the same link. A new link is returned only after the previous one was revoked.
+
+### Example
+
+
+```typescript
+import { createConfiguration, CustomersApi } from '';
+import type { CustomersApiCreateCustomerPortalLinkRequest } from '';
+
+const configuration = createConfiguration();
+const apiInstance = new CustomersApi(configuration);
+
+const request: CustomersApiCreateCustomerPortalLinkRequest = {
+  
+  customerId: "62ECB020842930cc01FFCCfe",
+};
+
+const data = await apiInstance.createCustomerPortalLink(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **customerId** | [**string**] |  | defaults to undefined
+
+
+### Return type
+
+**CreateCustomerPortalLinkResponse**
+
+### Authorization
+
+[BearerAuthorizer](README.md#BearerAuthorizer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | RequestSuccess |  -  |
+**400** | Bad Request |  -  |
+**401** | Unauthorized |  -  |
+**404** | Not Found |  -  |
 **429** | Too Many Requests |  -  |
 **500** | Internal Server Error |  -  |
 

@@ -111,6 +111,7 @@ type (
 	GetCustomerByIntegrationIdResponse = api.GetCustomerByIntegrationIdResponse
 	GetCustomerQuantitiesResponse      = api.GetCustomerQuantitiesResponse
 	CustomerQuantity                   = api.CustomerQuantity
+	CreateCustomerPortalLinkResponse   = api.CreateCustomerPortalLinkResponse
 	CreateCustomerRequest              = api.CreateCustomerRequest
 	CreateCustomerResponse             = api.CreateCustomerResponse
 	UpdateCustomerRequest              = api.UpdateCustomerRequest
