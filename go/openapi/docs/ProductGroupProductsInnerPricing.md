@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Quantity** | Pointer to **int32** | The number of units this term is charged for. When set, &#x60;price&#x60; is the rate per unit and the term is worth price x quantity. Leave unset for a flat fee. | [optional] 
 **Installments** | Pointer to **int32** | The number of installments to spread the deduction over | [optional] 
 **SubscriptionCadence** | [**NullableProductGroupProductsInnerPricingOneOf3SubscriptionCadence**](ProductGroupProductsInnerPricingOneOf3SubscriptionCadence.md) |  | 
-**Seats** | Pointer to **int32** | The number of seats for this subscription product. | [optional] 
+**Seats** | Pointer to **NullableInt32** | The number of seats for this subscription product. | [optional] 
 **Tiers** | [**[]ProductGroupProductsInnerPricingOneOf3TiersInner**](ProductGroupProductsInnerPricingOneOf3TiersInner.md) |  | 
 **AutoUpgrade** | Pointer to **NullableBool** |  | [optional] 
 **Prorate** | Pointer to **NullableBool** |  | [optional] 
@@ -272,6 +272,16 @@ SetSeats sets Seats field to given value.
 
 HasSeats returns a boolean if a field has been set.
 
+### SetSeatsNil
+
+`func (o *ProductGroupProductsInnerPricing) SetSeatsNil(b bool)`
+
+ SetSeatsNil sets the value for Seats to be an explicit nil
+
+### UnsetSeats
+`func (o *ProductGroupProductsInnerPricing) UnsetSeats()`
+
+UnsetSeats ensures that no value is present for Seats, not even an explicit nil
 ### GetTiers
 
 `func (o *ProductGroupProductsInnerPricing) GetTiers() []ProductGroupProductsInnerPricingOneOf3TiersInner`

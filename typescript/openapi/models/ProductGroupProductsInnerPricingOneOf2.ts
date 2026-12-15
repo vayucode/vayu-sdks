@@ -26,7 +26,7 @@ export class ProductGroupProductsInnerPricingOneOf2 {
     /**
     * The number of seats for this subscription product.
     */
-    'seats'?: number;
+    'seats'?: number | null;
 
     static readonly discriminator: string | undefined = undefined;
 

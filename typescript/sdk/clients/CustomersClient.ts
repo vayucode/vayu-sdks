@@ -45,6 +45,10 @@ export class CustomersClient {
     return this.client.getCustomerProductsConsumptionsByAlias(alias);
   }
 
+  async getQuantities(id: string) {
+    return this.client.getCustomerQuantities(id);
+  }
+
   async getByName(name: string) {
     return this.client.getCustomerByName(name);
   }

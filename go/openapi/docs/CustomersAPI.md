@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**GetCustomerByName**](CustomersAPI.md#GetCustomerByName) | **Get** /customers/name/{name} | Get customer by name
 [**GetCustomerProductsConsumptions**](CustomersAPI.md#GetCustomerProductsConsumptions) | **Get** /customers/products-consumptions/{customerId} | Get products consumptions by customer id
 [**GetCustomerProductsConsumptionsByAlias**](CustomersAPI.md#GetCustomerProductsConsumptionsByAlias) | **Get** /customers/products-consumptions/alias/{alias} | Get products consumptions by customer alias
+[**GetCustomerQuantities**](CustomersAPI.md#GetCustomerQuantities) | **Get** /customers/{customerId}/quantities | Get customer quantities
 [**GetCustomerRelation**](CustomersAPI.md#GetCustomerRelation) | **Get** /customer-relations/{customerRelationId} | Get Customer relation
 [**ListCustomers**](CustomersAPI.md#ListCustomers) | **Get** /customers | List Customers
 [**UpdateCustomer**](CustomersAPI.md#UpdateCustomer) | **Put** /customers/{customerId} | Update Customer
@@ -629,6 +630,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**GetCustomerProductsConsumptionsByAliasResponse**](GetCustomerProductsConsumptionsByAliasResponse.md)
+
+### Authorization
+
+[BearerAuthorizer](../README.md#BearerAuthorizer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetCustomerQuantities
+
+> GetCustomerQuantitiesResponse GetCustomerQuantities(ctx, customerId).Execute()
+
+Get customer quantities
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/vayucode/vayu-sdks/go/openapi"
+)
+
+func main() {
+	customerId := "customerId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CustomersAPI.GetCustomerQuantities(context.Background(), customerId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CustomersAPI.GetCustomerQuantities``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetCustomerQuantities`: GetCustomerQuantitiesResponse
+	fmt.Fprintf(os.Stdout, "Response from `CustomersAPI.GetCustomerQuantities`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**customerId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetCustomerQuantitiesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**GetCustomerQuantitiesResponse**](GetCustomerQuantitiesResponse.md)
 
 ### Authorization
 

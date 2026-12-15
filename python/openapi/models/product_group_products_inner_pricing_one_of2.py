@@ -103,6 +103,11 @@ class ProductGroupProductsInnerPricingOneOf2(BaseModel):
         if self.discount is None and "discount" in self.model_fields_set:
             _dict['discount'] = None
 
+        # set to None if seats (nullable) is None
+        # and model_fields_set contains the field
+        if self.seats is None and "seats" in self.model_fields_set:
+            _dict['seats'] = None
+
         return _dict
 
     @classmethod

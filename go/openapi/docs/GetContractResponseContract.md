@@ -11,9 +11,10 @@ Name | Type | Description | Notes
 **SalesForceOpportunityId** | Pointer to **NullableString** | The id of the sales force opportunity that the contract is associated with | [optional] 
 **EndDate** | Pointer to **NullableTime** | The end date of the contract | [optional] 
 **SignatureDate** | Pointer to **NullableTime** | The signature date of the contract | [optional] 
-**Products** | Pointer to [**[]ProductGroupProductsInner**](ProductGroupProductsInner.md) | The products that the contract is associated with | [optional] 
+**Products** | Pointer to [**[]GetContractResponseContractProductsInner**](GetContractResponseContractProductsInner.md) | The products that the contract is associated with | [optional] 
 **CreditGrants** | Pointer to [**[]ExternalCreditGrant**](ExternalCreditGrant.md) | Credit grants that fund credit pools for the customer under this contract. Each grant credits a pool identified by its creditProductId; usage products draw down those pools via consumesCreditProductIds. | [optional] 
 **ProductGroups** | Pointer to [**[]ProductGroup**](ProductGroup.md) | Product groups are list of products that can be grouped as a single line item with shared settings like ERP settings, commitment settings, etc. | [optional] 
+**Phases** | Pointer to [**[]ContractPhase**](ContractPhase.md) | The phases of the contract in chronological order, each with the products as they stand in that phase. The first entry is the initial phase, which starts with the contract. Returned only by GET /contracts/{contractId}; ignored when creating a contract. | [optional] [readonly] 
 **AccountManager** | Pointer to **NullableString** | The name of the account manager of the contract | [optional] 
 **ShouldProRateInvoices** | Pointer to **bool** | Whether to pro rate the invoices for the contract. If not provided, it will default to false | [optional] 
 **AutoRenewContract** | Pointer to **bool** | Whether the contract is set to auto renew. If not provided, it will be treated as true | [optional] 
@@ -245,20 +246,20 @@ HasSignatureDate returns a boolean if a field has been set.
 UnsetSignatureDate ensures that no value is present for SignatureDate, not even an explicit nil
 ### GetProducts
 
-`func (o *GetContractResponseContract) GetProducts() []ProductGroupProductsInner`
+`func (o *GetContractResponseContract) GetProducts() []GetContractResponseContractProductsInner`
 
 GetProducts returns the Products field if non-nil, zero value otherwise.
 
 ### GetProductsOk
 
-`func (o *GetContractResponseContract) GetProductsOk() (*[]ProductGroupProductsInner, bool)`
+`func (o *GetContractResponseContract) GetProductsOk() (*[]GetContractResponseContractProductsInner, bool)`
 
 GetProductsOk returns a tuple with the Products field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProducts
 
-`func (o *GetContractResponseContract) SetProducts(v []ProductGroupProductsInner)`
+`func (o *GetContractResponseContract) SetProducts(v []GetContractResponseContractProductsInner)`
 
 SetProducts sets Products field to given value.
 
@@ -327,6 +328,31 @@ SetProductGroups sets ProductGroups field to given value.
 `func (o *GetContractResponseContract) HasProductGroups() bool`
 
 HasProductGroups returns a boolean if a field has been set.
+
+### GetPhases
+
+`func (o *GetContractResponseContract) GetPhases() []ContractPhase`
+
+GetPhases returns the Phases field if non-nil, zero value otherwise.
+
+### GetPhasesOk
+
+`func (o *GetContractResponseContract) GetPhasesOk() (*[]ContractPhase, bool)`
+
+GetPhasesOk returns a tuple with the Phases field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPhases
+
+`func (o *GetContractResponseContract) SetPhases(v []ContractPhase)`
+
+SetPhases sets Phases field to given value.
+
+### HasPhases
+
+`func (o *GetContractResponseContract) HasPhases() bool`
+
+HasPhases returns a boolean if a field has been set.
 
 ### GetAccountManager
 

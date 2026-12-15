@@ -109,6 +109,8 @@ type (
 	GetCustomerResponse                = api.GetCustomerResponse
 	GetCustomerByNameResponse          = api.GetCustomerByNameResponse
 	GetCustomerByIntegrationIdResponse = api.GetCustomerByIntegrationIdResponse
+	GetCustomerQuantitiesResponse      = api.GetCustomerQuantitiesResponse
+	CustomerQuantity                   = api.CustomerQuantity
 	CreateCustomerRequest              = api.CreateCustomerRequest
 	CreateCustomerResponse             = api.CreateCustomerResponse
 	UpdateCustomerRequest              = api.UpdateCustomerRequest

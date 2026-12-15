@@ -60,6 +60,10 @@ from openapi.models.condition import Condition
 from openapi.models.conflict_error_response import ConflictErrorResponse
 from openapi.models.contact import Contact
 from openapi.models.contract_attachment_input import ContractAttachmentInput
+from openapi.models.contract_phase import ContractPhase
+from openapi.models.contract_phase_product import ContractPhaseProduct
+from openapi.models.contract_phase_product_all_of_pricing import ContractPhaseProductAllOfPricing
+from openapi.models.contract_phase_product_group import ContractPhaseProductGroup
 from openapi.models.contract_status import ContractStatus
 from openapi.models.create_catalog_product_request import CreateCatalogProductRequest
 from openapi.models.create_catalog_product_response import CreateCatalogProductResponse
@@ -94,6 +98,7 @@ from openapi.models.custom_field_entities import CustomFieldEntities
 from openapi.models.custom_field_value import CustomFieldValue
 from openapi.models.custom_field_value_types import CustomFieldValueTypes
 from openapi.models.customer_external_integration import CustomerExternalIntegration
+from openapi.models.customer_quantity import CustomerQuantity
 from openapi.models.customer_relation_type import CustomerRelationType
 from openapi.models.customer_source import CustomerSource
 from openapi.models.customer_status import CustomerStatus
@@ -138,12 +143,14 @@ from openapi.models.get_catalog_product_response import GetCatalogProductRespons
 from openapi.models.get_contract_by_integration_id_response import GetContractByIntegrationIdResponse
 from openapi.models.get_contract_response import GetContractResponse
 from openapi.models.get_contract_response_contract import GetContractResponseContract
+from openapi.models.get_contract_response_contract_products_inner import GetContractResponseContractProductsInner
 from openapi.models.get_custom_field_response import GetCustomFieldResponse
 from openapi.models.get_customer_by_integration_id_response import GetCustomerByIntegrationIdResponse
 from openapi.models.get_customer_by_name_response import GetCustomerByNameResponse
 from openapi.models.get_customer_by_name_response_customer import GetCustomerByNameResponseCustomer
 from openapi.models.get_customer_products_consumptions_by_alias_response import GetCustomerProductsConsumptionsByAliasResponse
 from openapi.models.get_customer_products_consumptions_response import GetCustomerProductsConsumptionsResponse
+from openapi.models.get_customer_quantities_response import GetCustomerQuantitiesResponse
 from openapi.models.get_customer_relation_response import GetCustomerRelationResponse
 from openapi.models.get_customer_response import GetCustomerResponse
 from openapi.models.get_event_response import GetEventResponse
@@ -196,6 +203,7 @@ from openapi.models.payment_info import PaymentInfo
 from openapi.models.payment_info_deposit_to import PaymentInfoDepositTo
 from openapi.models.payment_term import PaymentTerm
 from openapi.models.period import Period
+from openapi.models.phase_type import PhaseType
 from openapi.models.plan_billing_data import PlanBillingData
 from openapi.models.plan_billing_data_input import PlanBillingDataInput
 from openapi.models.plan_duration import PlanDuration

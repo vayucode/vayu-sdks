@@ -37,11 +37,13 @@ type DeleteContractResponseContract struct {
 	// The signature date of the contract
 	SignatureDate NullableTime `json:"signatureDate,omitempty"`
 	// The products that the contract is associated with
-	Products []ProductGroupProductsInner `json:"products,omitempty"`
+	Products []GetContractResponseContractProductsInner `json:"products,omitempty"`
 	// Credit grants that fund credit pools for the customer under this contract. Each grant credits a pool identified by its creditProductId; usage products draw down those pools via consumesCreditProductIds.
 	CreditGrants []ExternalCreditGrant `json:"creditGrants,omitempty"`
 	// Product groups are list of products that can be grouped as a single line item with shared settings like ERP settings, commitment settings, etc.
 	ProductGroups []ProductGroup `json:"productGroups,omitempty"`
+	// The phases of the contract in chronological order, each with the products as they stand in that phase. The first entry is the initial phase, which starts with the contract. Returned only by GET /contracts/{contractId}; ignored when creating a contract.
+	Phases []ContractPhase `json:"phases,omitempty"`
 	// The name of the account manager of the contract
 	AccountManager NullableString `json:"accountManager,omitempty"`
 	// Whether to pro rate the invoices for the contract. If not provided, it will default to false
@@ -334,9 +336,9 @@ func (o *DeleteContractResponseContract) UnsetSignatureDate() {
 }
 
 // GetProducts returns the Products field value if set, zero value otherwise.
-func (o *DeleteContractResponseContract) GetProducts() []ProductGroupProductsInner {
+func (o *DeleteContractResponseContract) GetProducts() []GetContractResponseContractProductsInner {
 	if o == nil || IsNil(o.Products) {
-		var ret []ProductGroupProductsInner
+		var ret []GetContractResponseContractProductsInner
 		return ret
 	}
 	return o.Products
@@ -344,7 +346,7 @@ func (o *DeleteContractResponseContract) GetProducts() []ProductGroupProductsInn
 
 // GetProductsOk returns a tuple with the Products field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DeleteContractResponseContract) GetProductsOk() ([]ProductGroupProductsInner, bool) {
+func (o *DeleteContractResponseContract) GetProductsOk() ([]GetContractResponseContractProductsInner, bool) {
 	if o == nil || IsNil(o.Products) {
 		return nil, false
 	}
@@ -360,8 +362,8 @@ func (o *DeleteContractResponseContract) HasProducts() bool {
 	return false
 }
 
-// SetProducts gets a reference to the given []ProductGroupProductsInner and assigns it to the Products field.
-func (o *DeleteContractResponseContract) SetProducts(v []ProductGroupProductsInner) {
+// SetProducts gets a reference to the given []GetContractResponseContractProductsInner and assigns it to the Products field.
+func (o *DeleteContractResponseContract) SetProducts(v []GetContractResponseContractProductsInner) {
 	o.Products = v
 }
 
@@ -428,6 +430,38 @@ func (o *DeleteContractResponseContract) HasProductGroups() bool {
 // SetProductGroups gets a reference to the given []ProductGroup and assigns it to the ProductGroups field.
 func (o *DeleteContractResponseContract) SetProductGroups(v []ProductGroup) {
 	o.ProductGroups = v
+}
+
+// GetPhases returns the Phases field value if set, zero value otherwise.
+func (o *DeleteContractResponseContract) GetPhases() []ContractPhase {
+	if o == nil || IsNil(o.Phases) {
+		var ret []ContractPhase
+		return ret
+	}
+	return o.Phases
+}
+
+// GetPhasesOk returns a tuple with the Phases field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeleteContractResponseContract) GetPhasesOk() ([]ContractPhase, bool) {
+	if o == nil || IsNil(o.Phases) {
+		return nil, false
+	}
+	return o.Phases, true
+}
+
+// HasPhases returns a boolean if a field has been set.
+func (o *DeleteContractResponseContract) HasPhases() bool {
+	if o != nil && !IsNil(o.Phases) {
+		return true
+	}
+
+	return false
+}
+
+// SetPhases gets a reference to the given []ContractPhase and assigns it to the Phases field.
+func (o *DeleteContractResponseContract) SetPhases(v []ContractPhase) {
+	o.Phases = v
 }
 
 // GetAccountManager returns the AccountManager field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -939,6 +973,9 @@ func (o DeleteContractResponseContract) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.ProductGroups) {
 		toSerialize["productGroups"] = o.ProductGroups
 	}
+	if !IsNil(o.Phases) {
+		toSerialize["phases"] = o.Phases
+	}
 	if o.AccountManager.IsSet() {
 		toSerialize["accountManager"] = o.AccountManager.Get()
 	}
@@ -1034,6 +1071,7 @@ func (o *DeleteContractResponseContract) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "products")
 		delete(additionalProperties, "creditGrants")
 		delete(additionalProperties, "productGroups")
+		delete(additionalProperties, "phases")
 		delete(additionalProperties, "accountManager")
 		delete(additionalProperties, "shouldProRateInvoices")
 		delete(additionalProperties, "autoRenewContract")

@@ -22,10 +22,21 @@ type NotificationEventType string
 // List of NotificationEventType
 const (
 	NOTIFICATIONEVENTTYPE_ANONYMOUS_CUSTOMER NotificationEventType = "AnonymousCustomer"
+	NOTIFICATIONEVENTTYPE_CUSTOMER_UPDATED NotificationEventType = "CustomerUpdated"
+	NOTIFICATIONEVENTTYPE_CUSTOMER_DELETED NotificationEventType = "CustomerDeleted"
 	NOTIFICATIONEVENTTYPE_OVERAGE NotificationEventType = "Overage"
 	NOTIFICATIONEVENTTYPE_UPCOMING_RENEWAL NotificationEventType = "UpcomingRenewal"
 	NOTIFICATIONEVENTTYPE_CONTRACT_EXPIRED NotificationEventType = "ContractExpired"
+	NOTIFICATIONEVENTTYPE_CONTRACT_UPDATED NotificationEventType = "ContractUpdated"
+	NOTIFICATIONEVENTTYPE_CONTRACT_DELETED NotificationEventType = "ContractDeleted"
+	NOTIFICATIONEVENTTYPE_CONTRACT_RENEWED NotificationEventType = "ContractRenewed"
+	NOTIFICATIONEVENTTYPE_CONTRACT_EXTENDED NotificationEventType = "ContractExtended"
 	NOTIFICATIONEVENTTYPE_INVOICE_APPROVED NotificationEventType = "InvoiceApproved"
+	NOTIFICATIONEVENTTYPE_INVOICE_CREATED NotificationEventType = "InvoiceCreated"
+	NOTIFICATIONEVENTTYPE_INVOICE_DELETED NotificationEventType = "InvoiceDeleted"
+	NOTIFICATIONEVENTTYPE_INVOICE_REVIEW_STATUS_CHANGED NotificationEventType = "InvoiceReviewStatusChanged"
+	NOTIFICATIONEVENTTYPE_INVOICE_SYNCED NotificationEventType = "InvoiceSynced"
+	NOTIFICATIONEVENTTYPE_INVOICE_UPDATED NotificationEventType = "InvoiceUpdated"
 	NOTIFICATIONEVENTTYPE_CUSTOMER_PORTAL_LINK_SENT NotificationEventType = "CustomerPortalLinkSent"
 	NOTIFICATIONEVENTTYPE_NEW_CUSTOMER_WITHOUT_CONTRACT NotificationEventType = "NewCustomerWithoutContract"
 	NOTIFICATIONEVENTTYPE_MONTH_END_REPORT NotificationEventType = "MonthEndReport"
@@ -42,6 +53,8 @@ const (
 	NOTIFICATIONEVENTTYPE_CREDIT_POOL_THRESHOLD_CROSSED NotificationEventType = "CreditPoolThresholdCrossed"
 	NOTIFICATIONEVENTTYPE_CREDIT_POOL_INCREASED NotificationEventType = "CreditPoolIncreased"
 	NOTIFICATIONEVENTTYPE_PAYMENT_FAILED NotificationEventType = "PaymentFailed"
+	NOTIFICATIONEVENTTYPE_PAYMENT_CREATED NotificationEventType = "PaymentCreated"
+	NOTIFICATIONEVENTTYPE_INVOICE_PARTIALLY_PAID NotificationEventType = "InvoicePartiallyPaid"
 	NOTIFICATIONEVENTTYPE_CUSTOMER_CREATED NotificationEventType = "CustomerCreated"
 	NOTIFICATIONEVENTTYPE_CONTRACT_CREATED NotificationEventType = "ContractCreated"
 	NOTIFICATIONEVENTTYPE_INVOICE_ISSUE_DATE_ARRIVED NotificationEventType = "InvoiceIssueDateArrived"
@@ -57,10 +70,21 @@ const (
 // All allowed values of NotificationEventType enum
 var AllowedNotificationEventTypeEnumValues = []NotificationEventType{
 	"AnonymousCustomer",
+	"CustomerUpdated",
+	"CustomerDeleted",
 	"Overage",
 	"UpcomingRenewal",
 	"ContractExpired",
+	"ContractUpdated",
+	"ContractDeleted",
+	"ContractRenewed",
+	"ContractExtended",
 	"InvoiceApproved",
+	"InvoiceCreated",
+	"InvoiceDeleted",
+	"InvoiceReviewStatusChanged",
+	"InvoiceSynced",
+	"InvoiceUpdated",
 	"CustomerPortalLinkSent",
 	"NewCustomerWithoutContract",
 	"MonthEndReport",
@@ -77,6 +101,8 @@ var AllowedNotificationEventTypeEnumValues = []NotificationEventType{
 	"CreditPoolThresholdCrossed",
 	"CreditPoolIncreased",
 	"PaymentFailed",
+	"PaymentCreated",
+	"InvoicePartiallyPaid",
 	"CustomerCreated",
 	"ContractCreated",
 	"InvoiceIssueDateArrived",

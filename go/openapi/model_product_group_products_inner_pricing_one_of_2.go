@@ -28,7 +28,7 @@ type ProductGroupProductsInnerPricingOneOf2 struct {
 	// When true, this product is billed on its own invoice instead of being combined with other products in the same contract. Defaults to false.
 	IssuedSeparately *bool `json:"issuedSeparately,omitempty"`
 	// The number of seats for this subscription product.
-	Seats *int32 `json:"seats,omitempty"`
+	Seats NullableInt32 `json:"seats,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -200,36 +200,46 @@ func (o *ProductGroupProductsInnerPricingOneOf2) SetIssuedSeparately(v bool) {
 	o.IssuedSeparately = &v
 }
 
-// GetSeats returns the Seats field value if set, zero value otherwise.
+// GetSeats returns the Seats field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProductGroupProductsInnerPricingOneOf2) GetSeats() int32 {
-	if o == nil || IsNil(o.Seats) {
+	if o == nil || IsNil(o.Seats.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.Seats
+	return *o.Seats.Get()
 }
 
 // GetSeatsOk returns a tuple with the Seats field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ProductGroupProductsInnerPricingOneOf2) GetSeatsOk() (*int32, bool) {
-	if o == nil || IsNil(o.Seats) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Seats, true
+	return o.Seats.Get(), o.Seats.IsSet()
 }
 
 // HasSeats returns a boolean if a field has been set.
 func (o *ProductGroupProductsInnerPricingOneOf2) HasSeats() bool {
-	if o != nil && !IsNil(o.Seats) {
+	if o != nil && o.Seats.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSeats gets a reference to the given int32 and assigns it to the Seats field.
+// SetSeats gets a reference to the given NullableInt32 and assigns it to the Seats field.
 func (o *ProductGroupProductsInnerPricingOneOf2) SetSeats(v int32) {
-	o.Seats = &v
+	o.Seats.Set(&v)
+}
+// SetSeatsNil sets the value for Seats to be an explicit nil
+func (o *ProductGroupProductsInnerPricingOneOf2) SetSeatsNil() {
+	o.Seats.Set(nil)
+}
+
+// UnsetSeats ensures that no value is present for Seats, not even an explicit nil
+func (o *ProductGroupProductsInnerPricingOneOf2) UnsetSeats() {
+	o.Seats.Unset()
 }
 
 func (o ProductGroupProductsInnerPricingOneOf2) MarshalJSON() ([]byte, error) {
@@ -251,8 +261,8 @@ func (o ProductGroupProductsInnerPricingOneOf2) ToMap() (map[string]interface{},
 	if !IsNil(o.IssuedSeparately) {
 		toSerialize["issuedSeparately"] = o.IssuedSeparately
 	}
-	if !IsNil(o.Seats) {
-		toSerialize["seats"] = o.Seats
+	if o.Seats.IsSet() {
+		toSerialize["seats"] = o.Seats.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

@@ -116,6 +116,7 @@ Class | Method | HTTP request | Description
 *CustomersAPI* | [**GetCustomerByName**](docs/CustomersAPI.md#getcustomerbyname) | **Get** /customers/name/{name} | Get customer by name
 *CustomersAPI* | [**GetCustomerProductsConsumptions**](docs/CustomersAPI.md#getcustomerproductsconsumptions) | **Get** /customers/products-consumptions/{customerId} | Get products consumptions by customer id
 *CustomersAPI* | [**GetCustomerProductsConsumptionsByAlias**](docs/CustomersAPI.md#getcustomerproductsconsumptionsbyalias) | **Get** /customers/products-consumptions/alias/{alias} | Get products consumptions by customer alias
+*CustomersAPI* | [**GetCustomerQuantities**](docs/CustomersAPI.md#getcustomerquantities) | **Get** /customers/{customerId}/quantities | Get customer quantities
 *CustomersAPI* | [**GetCustomerRelation**](docs/CustomersAPI.md#getcustomerrelation) | **Get** /customer-relations/{customerRelationId} | Get Customer relation
 *CustomersAPI* | [**ListCustomers**](docs/CustomersAPI.md#listcustomers) | **Get** /customers | List Customers
 *CustomersAPI* | [**UpdateCustomer**](docs/CustomersAPI.md#updatecustomer) | **Put** /customers/{customerId} | Update Customer
@@ -174,6 +175,10 @@ Class | Method | HTTP request | Description
  - [ConflictErrorResponse](docs/ConflictErrorResponse.md)
  - [Contact](docs/Contact.md)
  - [ContractAttachmentInput](docs/ContractAttachmentInput.md)
+ - [ContractPhase](docs/ContractPhase.md)
+ - [ContractPhaseProduct](docs/ContractPhaseProduct.md)
+ - [ContractPhaseProductAllOfPricing](docs/ContractPhaseProductAllOfPricing.md)
+ - [ContractPhaseProductGroup](docs/ContractPhaseProductGroup.md)
  - [ContractStatus](docs/ContractStatus.md)
  - [CreateCatalogProductRequest](docs/CreateCatalogProductRequest.md)
  - [CreateCatalogProductResponse](docs/CreateCatalogProductResponse.md)
@@ -208,6 +213,7 @@ Class | Method | HTTP request | Description
  - [CustomFieldValue](docs/CustomFieldValue.md)
  - [CustomFieldValueTypes](docs/CustomFieldValueTypes.md)
  - [CustomerExternalIntegration](docs/CustomerExternalIntegration.md)
+ - [CustomerQuantity](docs/CustomerQuantity.md)
  - [CustomerRelationType](docs/CustomerRelationType.md)
  - [CustomerSource](docs/CustomerSource.md)
  - [CustomerStatus](docs/CustomerStatus.md)
@@ -252,12 +258,14 @@ Class | Method | HTTP request | Description
  - [GetContractByIntegrationIdResponse](docs/GetContractByIntegrationIdResponse.md)
  - [GetContractResponse](docs/GetContractResponse.md)
  - [GetContractResponseContract](docs/GetContractResponseContract.md)
+ - [GetContractResponseContractProductsInner](docs/GetContractResponseContractProductsInner.md)
  - [GetCustomFieldResponse](docs/GetCustomFieldResponse.md)
  - [GetCustomerByIntegrationIdResponse](docs/GetCustomerByIntegrationIdResponse.md)
  - [GetCustomerByNameResponse](docs/GetCustomerByNameResponse.md)
  - [GetCustomerByNameResponseCustomer](docs/GetCustomerByNameResponseCustomer.md)
  - [GetCustomerProductsConsumptionsByAliasResponse](docs/GetCustomerProductsConsumptionsByAliasResponse.md)
  - [GetCustomerProductsConsumptionsResponse](docs/GetCustomerProductsConsumptionsResponse.md)
+ - [GetCustomerQuantitiesResponse](docs/GetCustomerQuantitiesResponse.md)
  - [GetCustomerRelationResponse](docs/GetCustomerRelationResponse.md)
  - [GetCustomerResponse](docs/GetCustomerResponse.md)
  - [GetEventResponse](docs/GetEventResponse.md)
@@ -310,6 +318,7 @@ Class | Method | HTTP request | Description
  - [PaymentInfoDepositTo](docs/PaymentInfoDepositTo.md)
  - [PaymentTerm](docs/PaymentTerm.md)
  - [Period](docs/Period.md)
+ - [PhaseType](docs/PhaseType.md)
  - [PlanBillingData](docs/PlanBillingData.md)
  - [PlanBillingDataInput](docs/PlanBillingDataInput.md)
  - [PlanDuration](docs/PlanDuration.md)

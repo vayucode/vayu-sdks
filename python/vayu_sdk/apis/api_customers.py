@@ -17,6 +17,8 @@ from openapi.models.delete_customer_response import DeleteCustomerResponse
 from openapi.models.address import Address
 from openapi.models.get_customer_products_consumptions_response import GetCustomerProductsConsumptionsResponse
 from openapi.models.get_customer_products_consumptions_by_alias_response import GetCustomerProductsConsumptionsByAliasResponse
+from openapi.models.get_customer_quantities_response import GetCustomerQuantitiesResponse
+from openapi.models.customer_quantity import CustomerQuantity
 from openapi.models.get_customer_by_name_response import GetCustomerByNameResponse
 from openapi.models.get_customer_by_integration_id_response import GetCustomerByIntegrationIdResponse
 from openapi.models.integration_type import IntegrationType
@@ -69,6 +71,9 @@ class CustomersAPI:
 
     def get_products_consumptions_by_alias(self, alias: str):
         return self.__client.get_customer_products_consumptions_by_alias(alias=alias)
+
+    def get_quantities(self, customer_id: str):
+        return self.__client.get_customer_quantities(customer_id=customer_id)
 
     def get_by_name(self, name: str):
         return self.__client.get_customer_by_name(name=name)

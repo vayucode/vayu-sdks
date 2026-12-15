@@ -23,12 +23,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from openapi.models.contract_attachment_input import ContractAttachmentInput
+from openapi.models.contract_phase import ContractPhase
 from openapi.models.contract_status import ContractStatus
 from openapi.models.custom_field import CustomField
 from openapi.models.custom_field_value import CustomFieldValue
 from openapi.models.external_credit_grant import ExternalCreditGrant
+from openapi.models.get_contract_response_contract_products_inner import GetContractResponseContractProductsInner
 from openapi.models.product_group import ProductGroup
-from openapi.models.product_group_products_inner import ProductGroupProductsInner
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -43,9 +44,10 @@ class CreateContractRequest(BaseModel):
     sales_force_opportunity_id: Optional[StrictStr] = Field(default=None, description="The id of the sales force opportunity that the contract is associated with", alias="salesForceOpportunityId")
     end_date: Optional[datetime] = Field(default=None, description="The end date of the contract", alias="endDate")
     signature_date: Optional[datetime] = Field(default=None, description="The signature date of the contract", alias="signatureDate")
-    products: Optional[List[ProductGroupProductsInner]] = Field(default=None, description="The products that the contract is associated with")
+    products: Optional[List[GetContractResponseContractProductsInner]] = Field(default=None, description="The products that the contract is associated with")
     credit_grants: Optional[List[ExternalCreditGrant]] = Field(default=None, description="Credit grants that fund credit pools for the customer under this contract. Each grant credits a pool identified by its creditProductId; usage products draw down those pools via consumesCreditProductIds.", alias="creditGrants")
     product_groups: Optional[List[ProductGroup]] = Field(default=None, description="Product groups are list of products that can be grouped as a single line item with shared settings like ERP settings, commitment settings, etc.", alias="productGroups")
+    phases: Optional[List[ContractPhase]] = Field(default=None, description="The phases of the contract in chronological order, each with the products as they stand in that phase. The first entry is the initial phase, which starts with the contract. Returned only by GET /contracts/{contractId}; ignored when creating a contract.")
     account_manager: Optional[StrictStr] = Field(default=None, description="The name of the account manager of the contract", alias="accountManager")
     should_pro_rate_invoices: Optional[StrictBool] = Field(default=None, description="Whether to pro rate the invoices for the contract. If not provided, it will default to false", alias="shouldProRateInvoices")
     auto_renew_contract: Optional[StrictBool] = Field(default=None, description="Whether the contract is set to auto renew. If not provided, it will be treated as true", alias="autoRenewContract")
@@ -58,7 +60,7 @@ class CreateContractRequest(BaseModel):
     external_id: Optional[StrictStr] = Field(default=None, description="A caller-owned external id for the contract. Once set, the contract can be fetched or deleted by passing this value in place of the Vayu id on the /contracts/{contractId} endpoints.", alias="externalId")
     attachments: Optional[Annotated[List[ContractAttachmentInput], Field(max_length=10)]] = Field(default=None, description="PDF files to attach to the contract, as base64-encoded content. Accepted only when creating a contract and never returned in responses. PDF files only, at most 10 files and at most 4 MB in total.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["startDate", "customerId", "planId", "name", "salesForceOpportunityId", "endDate", "signatureDate", "products", "creditGrants", "productGroups", "accountManager", "shouldProRateInvoices", "autoRenewContract", "customFields", "customFieldValues", "status", "purchaseOrder", "currency", "isTrial", "externalId", "attachments"]
+    __properties: ClassVar[List[str]] = ["startDate", "customerId", "planId", "name", "salesForceOpportunityId", "endDate", "signatureDate", "products", "creditGrants", "productGroups", "phases", "accountManager", "shouldProRateInvoices", "autoRenewContract", "customFields", "customFieldValues", "status", "purchaseOrder", "currency", "isTrial", "externalId", "attachments"]
 
     @field_validator('customer_id')
     def customer_id_validate_regular_expression(cls, value):
@@ -107,9 +109,11 @@ class CreateContractRequest(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "phases",
             "additional_properties",
         ])
 
@@ -139,6 +143,13 @@ class CreateContractRequest(BaseModel):
                 if _item_product_groups:
                     _items.append(_item_product_groups.to_dict())
             _dict['productGroups'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in phases (list)
+        _items = []
+        if self.phases:
+            for _item_phases in self.phases:
+                if _item_phases:
+                    _items.append(_item_phases.to_dict())
+            _dict['phases'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in custom_fields (list)
         _items = []
         if self.custom_fields:
@@ -227,9 +238,10 @@ class CreateContractRequest(BaseModel):
             "salesForceOpportunityId": obj.get("salesForceOpportunityId"),
             "endDate": obj.get("endDate"),
             "signatureDate": obj.get("signatureDate"),
-            "products": [ProductGroupProductsInner.from_dict(_item) for _item in obj["products"]] if obj.get("products") is not None else None,
+            "products": [GetContractResponseContractProductsInner.from_dict(_item) for _item in obj["products"]] if obj.get("products") is not None else None,
             "creditGrants": [ExternalCreditGrant.from_dict(_item) for _item in obj["creditGrants"]] if obj.get("creditGrants") is not None else None,
             "productGroups": [ProductGroup.from_dict(_item) for _item in obj["productGroups"]] if obj.get("productGroups") is not None else None,
+            "phases": [ContractPhase.from_dict(_item) for _item in obj["phases"]] if obj.get("phases") is not None else None,
             "accountManager": obj.get("accountManager"),
             "shouldProRateInvoices": obj.get("shouldProRateInvoices"),
             "autoRenewContract": obj.get("autoRenewContract"),

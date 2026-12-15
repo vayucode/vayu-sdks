@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**get_customer_by_name**](CustomersApi.md#get_customer_by_name) | **GET** /customers/name/{name} | Get customer by name
 [**get_customer_products_consumptions**](CustomersApi.md#get_customer_products_consumptions) | **GET** /customers/products-consumptions/{customerId} | Get products consumptions by customer id
 [**get_customer_products_consumptions_by_alias**](CustomersApi.md#get_customer_products_consumptions_by_alias) | **GET** /customers/products-consumptions/alias/{alias} | Get products consumptions by customer alias
+[**get_customer_quantities**](CustomersApi.md#get_customer_quantities) | **GET** /customers/{customerId}/quantities | Get customer quantities
 [**get_customer_relation**](CustomersApi.md#get_customer_relation) | **GET** /customer-relations/{customerRelationId} | Get Customer relation
 [**list_customers**](CustomersApi.md#list_customers) | **GET** /customers | List Customers
 [**update_customer**](CustomersApi.md#update_customer) | **PUT** /customers/{customerId} | Update Customer
@@ -760,6 +761,89 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | response contains the products consumptions by the customer alias |  -  |
+**400** | Bad Request |  -  |
+**401** | Unauthorized |  -  |
+**404** | Not Found |  -  |
+**429** | Too Many Requests |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_customer_quantities**
+> GetCustomerQuantitiesResponse get_customer_quantities(customer_id)
+
+Get customer quantities
+
+Use this endpoint to get the number of seats a customer is billed for in the current billing period of each subscription product whose seats are measured by a meter. The quantity is calculated live with the rule invoices use — the higher of the seats on the contract and the peak usage of the period so far — so it is up to date before the next invoice exists and after the invoice of the period was approved.
+
+### Example
+
+* Bearer (JWT) Authentication (BearerAuthorizer):
+
+```python
+import openapi
+from openapi.models.get_customer_quantities_response import GetCustomerQuantitiesResponse
+from openapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://connect.withvayu.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = openapi.Configuration(
+    host = "https://connect.withvayu.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): BearerAuthorizer
+configuration = openapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with openapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = openapi.CustomersApi(api_client)
+    customer_id = 'customer_id_example' # str | 
+
+    try:
+        # Get customer quantities
+        api_response = api_instance.get_customer_quantities(customer_id)
+        print("The response of CustomersApi->get_customer_quantities:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CustomersApi->get_customer_quantities: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **customer_id** | **str**|  | 
+
+### Return type
+
+[**GetCustomerQuantitiesResponse**](GetCustomerQuantitiesResponse.md)
+
+### Authorization
+
+[BearerAuthorizer](../README.md#BearerAuthorizer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | response contains the quantities of the customer |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **404** | Not Found |  -  |

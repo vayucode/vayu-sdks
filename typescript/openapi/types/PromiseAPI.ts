@@ -15,6 +15,10 @@ import { Condition } from '../models/Condition';
 import { ConflictErrorResponse } from '../models/ConflictErrorResponse';
 import { Contact } from '../models/Contact';
 import { ContractAttachmentInput } from '../models/ContractAttachmentInput';
+import { ContractPhase } from '../models/ContractPhase';
+import { ContractPhaseProduct } from '../models/ContractPhaseProduct';
+import { ContractPhaseProductAllOfPricing } from '../models/ContractPhaseProductAllOfPricing';
+import { ContractPhaseProductGroup } from '../models/ContractPhaseProductGroup';
 import { ContractStatus } from '../models/ContractStatus';
 import { CreateCatalogProductRequest } from '../models/CreateCatalogProductRequest';
 import { CreateCatalogProductResponse } from '../models/CreateCatalogProductResponse';
@@ -49,6 +53,7 @@ import { CustomFieldEntities } from '../models/CustomFieldEntities';
 import { CustomFieldValue } from '../models/CustomFieldValue';
 import { CustomFieldValueTypes } from '../models/CustomFieldValueTypes';
 import { CustomerExternalIntegration } from '../models/CustomerExternalIntegration';
+import { CustomerQuantity } from '../models/CustomerQuantity';
 import { CustomerRelationType } from '../models/CustomerRelationType';
 import { CustomerSource } from '../models/CustomerSource';
 import { CustomerStatus } from '../models/CustomerStatus';
@@ -93,12 +98,14 @@ import { GetCatalogProductResponse } from '../models/GetCatalogProductResponse';
 import { GetContractByIntegrationIdResponse } from '../models/GetContractByIntegrationIdResponse';
 import { GetContractResponse } from '../models/GetContractResponse';
 import { GetContractResponseContract } from '../models/GetContractResponseContract';
+import { GetContractResponseContractProductsInner } from '../models/GetContractResponseContractProductsInner';
 import { GetCustomFieldResponse } from '../models/GetCustomFieldResponse';
 import { GetCustomerByIntegrationIdResponse } from '../models/GetCustomerByIntegrationIdResponse';
 import { GetCustomerByNameResponse } from '../models/GetCustomerByNameResponse';
 import { GetCustomerByNameResponseCustomer } from '../models/GetCustomerByNameResponseCustomer';
 import { GetCustomerProductsConsumptionsByAliasResponse } from '../models/GetCustomerProductsConsumptionsByAliasResponse';
 import { GetCustomerProductsConsumptionsResponse } from '../models/GetCustomerProductsConsumptionsResponse';
+import { GetCustomerQuantitiesResponse } from '../models/GetCustomerQuantitiesResponse';
 import { GetCustomerRelationResponse } from '../models/GetCustomerRelationResponse';
 import { GetCustomerResponse } from '../models/GetCustomerResponse';
 import { GetEventResponse } from '../models/GetEventResponse';
@@ -151,6 +158,7 @@ import { PaymentInfo } from '../models/PaymentInfo';
 import { PaymentInfoDepositTo } from '../models/PaymentInfoDepositTo';
 import { PaymentTerm } from '../models/PaymentTerm';
 import { Period } from '../models/Period';
+import { PhaseType } from '../models/PhaseType';
 import { PlanBillingData } from '../models/PlanBillingData';
 import { PlanBillingDataInput } from '../models/PlanBillingDataInput';
 import { PlanDuration } from '../models/PlanDuration';
@@ -1108,6 +1116,26 @@ export class PromiseCustomersApi {
      */
     public getCustomerProductsConsumptionsByAlias(alias: string, _options?: Configuration): Promise<GetCustomerProductsConsumptionsByAliasResponse> {
         const result = this.api.getCustomerProductsConsumptionsByAlias(alias, _options);
+        return result.toPromise();
+    }
+
+    /**
+     * Use this endpoint to get the number of seats a customer is billed for in the current billing period of each subscription product whose seats are measured by a meter. The quantity is calculated live with the rule invoices use — the higher of the seats on the contract and the peak usage of the period so far — so it is up to date before the next invoice exists and after the invoice of the period was approved.
+     * Get customer quantities
+     * @param customerId
+     */
+    public getCustomerQuantitiesWithHttpInfo(customerId: string, _options?: Configuration): Promise<HttpInfo<GetCustomerQuantitiesResponse>> {
+        const result = this.api.getCustomerQuantitiesWithHttpInfo(customerId, _options);
+        return result.toPromise();
+    }
+
+    /**
+     * Use this endpoint to get the number of seats a customer is billed for in the current billing period of each subscription product whose seats are measured by a meter. The quantity is calculated live with the rule invoices use — the higher of the seats on the contract and the peak usage of the period so far — so it is up to date before the next invoice exists and after the invoice of the period was approved.
+     * Get customer quantities
+     * @param customerId
+     */
+    public getCustomerQuantities(customerId: string, _options?: Configuration): Promise<GetCustomerQuantitiesResponse> {
+        const result = this.api.getCustomerQuantities(customerId, _options);
         return result.toPromise();
     }
 
