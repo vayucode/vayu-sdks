@@ -28,6 +28,7 @@ import { CreateContractResponse } from '../models/CreateContractResponse';
 import { CreateCustomFieldRequest } from '../models/CreateCustomFieldRequest';
 import { CreateCustomFieldResponse } from '../models/CreateCustomFieldResponse';
 import { CreateCustomFieldResponseCustomField } from '../models/CreateCustomFieldResponseCustomField';
+import { CreateCustomerPortalLinkResponse } from '../models/CreateCustomerPortalLinkResponse';
 import { CreateCustomerRelationRequest } from '../models/CreateCustomerRelationRequest';
 import { CreateCustomerRelationResponse } from '../models/CreateCustomerRelationResponse';
 import { CreateCustomerRelationResponseCustomerRelation } from '../models/CreateCustomerRelationResponseCustomerRelation';
@@ -1151,6 +1152,16 @@ export interface CustomersApiCreateCustomerRequest {
     createCustomerRequest: CreateCustomerRequest
 }
 
+export interface CustomersApiCreateCustomerPortalLinkRequest {
+    /**
+     * 
+     * Defaults to: undefined
+     * @type string
+     * @memberof CustomersApicreateCustomerPortalLink
+     */
+    customerId: string
+}
+
 export interface CustomersApiCreateCustomerRelationRequest {
     /**
      * 
@@ -1322,6 +1333,24 @@ export class ObjectCustomersApi {
      */
     public createCustomer(param: CustomersApiCreateCustomerRequest, options?: Configuration): Promise<CreateCustomerResponse> {
         return this.api.createCustomer(param.createCustomerRequest,  options).toPromise();
+    }
+
+    /**
+     * Use this endpoint to get the link to a customer\'s portal.     The link opens the customer portal without a login.     Repeated calls return the same link. A new link is returned only after the previous one was revoked.
+     * Get a customer portal link
+     * @param param the request object
+     */
+    public createCustomerPortalLinkWithHttpInfo(param: CustomersApiCreateCustomerPortalLinkRequest, options?: Configuration): Promise<HttpInfo<CreateCustomerPortalLinkResponse>> {
+        return this.api.createCustomerPortalLinkWithHttpInfo(param.customerId,  options).toPromise();
+    }
+
+    /**
+     * Use this endpoint to get the link to a customer\'s portal.     The link opens the customer portal without a login.     Repeated calls return the same link. A new link is returned only after the previous one was revoked.
+     * Get a customer portal link
+     * @param param the request object
+     */
+    public createCustomerPortalLink(param: CustomersApiCreateCustomerPortalLinkRequest, options?: Configuration): Promise<CreateCustomerPortalLinkResponse> {
+        return this.api.createCustomerPortalLink(param.customerId,  options).toPromise();
     }
 
     /**

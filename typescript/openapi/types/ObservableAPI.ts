@@ -29,6 +29,7 @@ import { CreateContractResponse } from '../models/CreateContractResponse';
 import { CreateCustomFieldRequest } from '../models/CreateCustomFieldRequest';
 import { CreateCustomFieldResponse } from '../models/CreateCustomFieldResponse';
 import { CreateCustomFieldResponseCustomField } from '../models/CreateCustomFieldResponseCustomField';
+import { CreateCustomerPortalLinkResponse } from '../models/CreateCustomerPortalLinkResponse';
 import { CreateCustomerRelationRequest } from '../models/CreateCustomerRelationRequest';
 import { CreateCustomerRelationResponse } from '../models/CreateCustomerRelationResponse';
 import { CreateCustomerRelationResponseCustomerRelation } from '../models/CreateCustomerRelationResponseCustomerRelation';
@@ -1303,6 +1304,39 @@ export class ObservableCustomersApi {
      */
     public createCustomer(createCustomerRequest: CreateCustomerRequest, _options?: Configuration): Observable<CreateCustomerResponse> {
         return this.createCustomerWithHttpInfo(createCustomerRequest, _options).pipe(map((apiResponse: HttpInfo<CreateCustomerResponse>) => apiResponse.data));
+    }
+
+    /**
+     * Use this endpoint to get the link to a customer\'s portal.     The link opens the customer portal without a login.     Repeated calls return the same link. A new link is returned only after the previous one was revoked.
+     * Get a customer portal link
+     * @param customerId
+     */
+    public createCustomerPortalLinkWithHttpInfo(customerId: string, _options?: Configuration): Observable<HttpInfo<CreateCustomerPortalLinkResponse>> {
+        const requestContextPromise = this.requestFactory.createCustomerPortalLink(customerId, _options);
+
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of this.configuration.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => this.configuration.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of this.configuration.middleware) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.createCustomerPortalLinkWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Use this endpoint to get the link to a customer\'s portal.     The link opens the customer portal without a login.     Repeated calls return the same link. A new link is returned only after the previous one was revoked.
+     * Get a customer portal link
+     * @param customerId
+     */
+    public createCustomerPortalLink(customerId: string, _options?: Configuration): Observable<CreateCustomerPortalLinkResponse> {
+        return this.createCustomerPortalLinkWithHttpInfo(customerId, _options).pipe(map((apiResponse: HttpInfo<CreateCustomerPortalLinkResponse>) => apiResponse.data));
     }
 
     /**

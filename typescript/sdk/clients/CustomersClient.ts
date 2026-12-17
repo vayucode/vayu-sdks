@@ -49,6 +49,10 @@ export class CustomersClient {
     return this.client.getCustomerQuantities(id);
   }
 
+  async createPortalLink(id: string) {
+    return this.client.createCustomerPortalLink(id);
+  }
+
   async getByName(name: string) {
     return this.client.getCustomerByName(name);
   }

@@ -19,6 +19,7 @@ type GetCustomerByNameResponse = openapi.GetCustomerByNameResponse
 type GetCustomerByIntegrationIdResponse = openapi.GetCustomerByIntegrationIdResponse
 type GetCustomerQuantitiesResponse = openapi.GetCustomerQuantitiesResponse
 type CustomerQuantity = openapi.CustomerQuantity
+type CreateCustomerPortalLinkResponse = openapi.CreateCustomerPortalLinkResponse
 type CustomerExternalIntegration = openapi.CustomerExternalIntegration
 type CreateCustomerRequest = openapi.CreateCustomerRequest
 type CreateCustomerResponse = openapi.CreateCustomerResponse
@@ -221,6 +222,20 @@ func (api *CustomersAPI) GetCustomerQuantities(customerId string) (*GetCustomerQ
 	defer cancel()
 
 	request := api.vayuClient.Client.CustomersAPI.GetCustomerQuantities(ctx, customerId)
+	response, _, err := request.Execute()
+
+	if err != nil {
+		return nil, client.BuildVayuErrorFromGenericOpenAPIError(err)
+	}
+
+	return response, nil
+}
+
+func (api *CustomersAPI) CreateCustomerPortalLink(customerId string) (*CreateCustomerPortalLinkResponse, error) {
+	ctx, cancel := client.GenerateContextWithTimeout()
+	defer cancel()
+
+	request := api.vayuClient.Client.CustomersAPI.CreateCustomerPortalLink(ctx, customerId)
 	response, _, err := request.Execute()
 
 	if err != nil {

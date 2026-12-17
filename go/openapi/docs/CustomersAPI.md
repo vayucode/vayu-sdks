@@ -5,6 +5,7 @@ All URIs are relative to *https://connect.withvayu.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateCustomer**](CustomersAPI.md#CreateCustomer) | **Post** /customers | Create Customer
+[**CreateCustomerPortalLink**](CustomersAPI.md#CreateCustomerPortalLink) | **Post** /customers/{customerId}/portal-link | Get a customer portal link
 [**CreateCustomerRelation**](CustomersAPI.md#CreateCustomerRelation) | **Post** /customer-relations | Create Customer relation
 [**DeleteCustomer**](CustomersAPI.md#DeleteCustomer) | **Delete** /customers/{customerId} | Delete Customer
 [**GetCustomer**](CustomersAPI.md#GetCustomer) | **Get** /customers/{customerId} | Get Customer
@@ -79,6 +80,76 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateCustomerPortalLink
+
+> CreateCustomerPortalLinkResponse CreateCustomerPortalLink(ctx, customerId).Execute()
+
+Get a customer portal link
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/vayucode/vayu-sdks/go/openapi"
+)
+
+func main() {
+	customerId := "customerId_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CustomersAPI.CreateCustomerPortalLink(context.Background(), customerId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CustomersAPI.CreateCustomerPortalLink``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateCustomerPortalLink`: CreateCustomerPortalLinkResponse
+	fmt.Fprintf(os.Stdout, "Response from `CustomersAPI.CreateCustomerPortalLink`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**customerId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateCustomerPortalLinkRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**CreateCustomerPortalLinkResponse**](CreateCustomerPortalLinkResponse.md)
+
+### Authorization
+
+[BearerAuthorizer](../README.md#BearerAuthorizer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

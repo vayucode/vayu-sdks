@@ -28,6 +28,7 @@ import { CreateContractResponse } from '../models/CreateContractResponse';
 import { CreateCustomFieldRequest } from '../models/CreateCustomFieldRequest';
 import { CreateCustomFieldResponse } from '../models/CreateCustomFieldResponse';
 import { CreateCustomFieldResponseCustomField } from '../models/CreateCustomFieldResponseCustomField';
+import { CreateCustomerPortalLinkResponse } from '../models/CreateCustomerPortalLinkResponse';
 import { CreateCustomerRelationRequest } from '../models/CreateCustomerRelationRequest';
 import { CreateCustomerRelationResponse } from '../models/CreateCustomerRelationResponse';
 import { CreateCustomerRelationResponseCustomerRelation } from '../models/CreateCustomerRelationResponseCustomerRelation';
@@ -954,6 +955,26 @@ export class PromiseCustomersApi {
      */
     public createCustomer(createCustomerRequest: CreateCustomerRequest, _options?: Configuration): Promise<CreateCustomerResponse> {
         const result = this.api.createCustomer(createCustomerRequest, _options);
+        return result.toPromise();
+    }
+
+    /**
+     * Use this endpoint to get the link to a customer\'s portal.     The link opens the customer portal without a login.     Repeated calls return the same link. A new link is returned only after the previous one was revoked.
+     * Get a customer portal link
+     * @param customerId
+     */
+    public createCustomerPortalLinkWithHttpInfo(customerId: string, _options?: Configuration): Promise<HttpInfo<CreateCustomerPortalLinkResponse>> {
+        const result = this.api.createCustomerPortalLinkWithHttpInfo(customerId, _options);
+        return result.toPromise();
+    }
+
+    /**
+     * Use this endpoint to get the link to a customer\'s portal.     The link opens the customer portal without a login.     Repeated calls return the same link. A new link is returned only after the previous one was revoked.
+     * Get a customer portal link
+     * @param customerId
+     */
+    public createCustomerPortalLink(customerId: string, _options?: Configuration): Promise<CreateCustomerPortalLinkResponse> {
+        const result = this.api.createCustomerPortalLink(customerId, _options);
         return result.toPromise();
     }
 

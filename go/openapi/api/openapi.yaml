@@ -3260,6 +3260,64 @@ paths:
       tags:
       - customers
       x-required-scope: vayu.customers.read
+  /customers/{customerId}/portal-link:
+    post:
+      description: |-
+        Use this endpoint to get the link to a customer's portal.
+            The link opens the customer portal without a login.
+            Repeated calls return the same link. A new link is returned only after the previous one was revoked.
+      operationId: createCustomerPortalLink
+      parameters:
+      - explode: false
+        in: path
+        name: customerId
+        required: true
+        schema:
+          $ref: '#/components/schemas/CustomerId'
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateCustomerPortalLinkResponse'
+          description: RequestSuccess
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnauthorizedErrorResponse'
+          description: Unauthorized
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundErrorResponse'
+          description: Not Found
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitErrorResponse'
+          description: Too Many Requests
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerErrorResponse'
+          description: Internal Server Error
+      security:
+      - BearerAuthorizer: []
+      summary: Get a customer portal link
+      tags:
+      - customers
+      x-required-scope: vayu.customers.write
   /contracts/integration/{integrationType}/{integrationId}:
     get:
       description: Use this endpoint to get a specific contract using its integration
@@ -4792,6 +4850,12 @@ components:
           schema:
             $ref: '#/components/schemas/GetCustomerQuantitiesResponse'
       description: response contains the quantities of the customer
+    CreateCustomerPortalLinkResponse:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateCustomerPortalLinkResponse'
+      description: RequestSuccess
     GetContractByIntegrationIdResponse:
       content:
         application/json:
@@ -15082,6 +15146,18 @@ components:
           type: array
       required:
       - quantities
+      type: object
+    CreateCustomerPortalLinkResponse:
+      example:
+        url: url
+      properties:
+        url:
+          description: "The customer portal link. It opens the customer portal without\
+            \ a login. The link is stable: repeated calls return the same link, and\
+            \ a new link is returned only after the previous one was revoked."
+          type: string
+      required:
+      - url
       type: object
     GetContractByIntegrationIdResponse:
       example:
