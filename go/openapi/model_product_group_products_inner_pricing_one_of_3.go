@@ -415,6 +415,13 @@ func (o *ProductGroupProductsInnerPricingOneOf3) UnmarshalJSON(data []byte) (err
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "TIERED":
+	default:
+		return fmt.Errorf("invalid value for type in ProductGroupProductsInnerPricingOneOf3: %v", allProperties["type"])
+	}
 	varProductGroupProductsInnerPricingOneOf3 := _ProductGroupProductsInnerPricingOneOf3{}
 
 	err = json.Unmarshal(data, &varProductGroupProductsInnerPricingOneOf3)

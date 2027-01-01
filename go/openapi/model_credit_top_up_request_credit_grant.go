@@ -434,6 +434,20 @@ func (o *CreditTopUpRequestCreditGrant) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["balanceKind"] {
+	case "MONETARY", "UNIT":
+	default:
+		return fmt.Errorf("invalid value for balanceKind in CreditTopUpRequestCreditGrant: %v", allProperties["balanceKind"])
+	}
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["schedule"] {
+	case "ONE_TIME", "RECURRING_MONTHLY", "RECURRING_QUARTERLY", "RECURRING_YEARLY":
+	default:
+		return fmt.Errorf("invalid value for schedule in CreditTopUpRequestCreditGrant: %v", allProperties["schedule"])
+	}
 	varCreditTopUpRequestCreditGrant := _CreditTopUpRequestCreditGrant{}
 
 	err = json.Unmarshal(data, &varCreditTopUpRequestCreditGrant)

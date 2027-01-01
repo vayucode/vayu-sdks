@@ -138,6 +138,13 @@ func (o *V2QueryEventsAggregationRequestMetersInnerAggregationFieldArithmetic) U
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["operator"] {
+	case "*", "+", "-", "/":
+	default:
+		return fmt.Errorf("invalid value for operator in V2QueryEventsAggregationRequestMetersInnerAggregationFieldArithmetic: %v", allProperties["operator"])
+	}
 	varV2QueryEventsAggregationRequestMetersInnerAggregationFieldArithmetic := _V2QueryEventsAggregationRequestMetersInnerAggregationFieldArithmetic{}
 
 	err = json.Unmarshal(data, &varV2QueryEventsAggregationRequestMetersInnerAggregationFieldArithmetic)

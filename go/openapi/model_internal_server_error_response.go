@@ -204,6 +204,20 @@ func (o *InternalServerErrorResponse) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "api_error":
+	default:
+		return fmt.Errorf("invalid value for type in InternalServerErrorResponse: %v", allProperties["type"])
+	}
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["code"] {
+	case "internal_error":
+	default:
+		return fmt.Errorf("invalid value for code in InternalServerErrorResponse: %v", allProperties["code"])
+	}
 	varInternalServerErrorResponse := _InternalServerErrorResponse{}
 
 	err = json.Unmarshal(data, &varInternalServerErrorResponse)

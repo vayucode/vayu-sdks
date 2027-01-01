@@ -204,6 +204,20 @@ func (o *ConflictErrorResponse) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "invalid_request_error":
+	default:
+		return fmt.Errorf("invalid value for type in ConflictErrorResponse: %v", allProperties["type"])
+	}
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["code"] {
+	case "resource_already_exists":
+	default:
+		return fmt.Errorf("invalid value for code in ConflictErrorResponse: %v", allProperties["code"])
+	}
 	varConflictErrorResponse := _ConflictErrorResponse{}
 
 	err = json.Unmarshal(data, &varConflictErrorResponse)

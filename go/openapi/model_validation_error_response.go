@@ -279,6 +279,13 @@ func (o *ValidationErrorResponse) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "invalid_request_error":
+	default:
+		return fmt.Errorf("invalid value for type in ValidationErrorResponse: %v", allProperties["type"])
+	}
 	varValidationErrorResponse := _ValidationErrorResponse{}
 
 	err = json.Unmarshal(data, &varValidationErrorResponse)

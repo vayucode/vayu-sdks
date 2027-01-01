@@ -446,6 +446,13 @@ func (o *CloudUsageResult) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["status"] {
+	case "ACCEPTED", "REJECTED":
+	default:
+		return fmt.Errorf("invalid value for status in CloudUsageResult: %v", allProperties["status"])
+	}
 	varCloudUsageResult := _CloudUsageResult{}
 
 	err = json.Unmarshal(data, &varCloudUsageResult)

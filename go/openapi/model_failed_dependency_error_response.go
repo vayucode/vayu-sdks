@@ -205,6 +205,13 @@ func (o *FailedDependencyErrorResponse) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "api_error":
+	default:
+		return fmt.Errorf("invalid value for type in FailedDependencyErrorResponse: %v", allProperties["type"])
+	}
 	varFailedDependencyErrorResponse := _FailedDependencyErrorResponse{}
 
 	err = json.Unmarshal(data, &varFailedDependencyErrorResponse)

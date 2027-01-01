@@ -204,6 +204,20 @@ func (o *RateLimitErrorResponse) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "rate_limit_error":
+	default:
+		return fmt.Errorf("invalid value for type in RateLimitErrorResponse: %v", allProperties["type"])
+	}
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["code"] {
+	case "rate_limit_exceeded":
+	default:
+		return fmt.Errorf("invalid value for code in RateLimitErrorResponse: %v", allProperties["code"])
+	}
 	varRateLimitErrorResponse := _RateLimitErrorResponse{}
 
 	err = json.Unmarshal(data, &varRateLimitErrorResponse)

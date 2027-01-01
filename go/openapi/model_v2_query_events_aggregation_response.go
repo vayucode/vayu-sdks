@@ -166,6 +166,13 @@ func (o *V2QueryEventsAggregationResponse) UnmarshalJSON(data []byte) (err error
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["groupBy"] {
+	case "event", "day", "month", "quarter", "year":
+	default:
+		return fmt.Errorf("invalid value for groupBy in V2QueryEventsAggregationResponse: %v", allProperties["groupBy"])
+	}
 	varV2QueryEventsAggregationResponse := _V2QueryEventsAggregationResponse{}
 
 	err = json.Unmarshal(data, &varV2QueryEventsAggregationResponse)

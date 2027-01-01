@@ -140,6 +140,13 @@ func (o *ProductExternalIntegration) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["provider"] {
+	case "Paddle":
+	default:
+		return fmt.Errorf("invalid value for provider in ProductExternalIntegration: %v", allProperties["provider"])
+	}
 	varProductExternalIntegration := _ProductExternalIntegration{}
 
 	err = json.Unmarshal(data, &varProductExternalIntegration)
