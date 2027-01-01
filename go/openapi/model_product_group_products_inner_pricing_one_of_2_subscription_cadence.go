@@ -140,6 +140,13 @@ func (o *ProductGroupProductsInnerPricingOneOf2SubscriptionCadence) UnmarshalJSO
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["unit"] {
+	case "DAY", "WEEK", "MONTH", "YEAR":
+	default:
+		return fmt.Errorf("invalid value for unit in ProductGroupProductsInnerPricingOneOf2SubscriptionCadence: %v", allProperties["unit"])
+	}
 	varProductGroupProductsInnerPricingOneOf2SubscriptionCadence := _ProductGroupProductsInnerPricingOneOf2SubscriptionCadence{}
 
 	err = json.Unmarshal(data, &varProductGroupProductsInnerPricingOneOf2SubscriptionCadence)

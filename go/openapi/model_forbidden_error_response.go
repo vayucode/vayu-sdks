@@ -205,6 +205,13 @@ func (o *ForbiddenErrorResponse) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "permission_error":
+	default:
+		return fmt.Errorf("invalid value for type in ForbiddenErrorResponse: %v", allProperties["type"])
+	}
 	varForbiddenErrorResponse := _ForbiddenErrorResponse{}
 
 	err = json.Unmarshal(data, &varForbiddenErrorResponse)

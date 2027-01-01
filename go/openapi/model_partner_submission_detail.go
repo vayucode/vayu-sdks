@@ -178,6 +178,13 @@ func (o *PartnerSubmissionDetail) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["status"] {
+	case "SUCCESS", "ERROR":
+	default:
+		return fmt.Errorf("invalid value for status in PartnerSubmissionDetail: %v", allProperties["status"])
+	}
 	varPartnerSubmissionDetail := _PartnerSubmissionDetail{}
 
 	err = json.Unmarshal(data, &varPartnerSubmissionDetail)

@@ -169,6 +169,13 @@ func (o *CustomerExternalIntegration) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "NetSuite", "QuickBooks", "Morning", "Hubspot", "Anrok", "Snowflake", "Connact", "Xero", "Salesforce", "Paddle", "Stripe", "BigQuery", "AwsMarketplaceDirect", "Plaid", "Redshift":
+	default:
+		return fmt.Errorf("invalid value for type in CustomerExternalIntegration: %v", allProperties["type"])
+	}
 	varCustomerExternalIntegration := _CustomerExternalIntegration{}
 
 	err = json.Unmarshal(data, &varCustomerExternalIntegration)

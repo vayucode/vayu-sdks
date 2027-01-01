@@ -166,6 +166,13 @@ func (o *V2QueryEventsAggregationRequestMetersInnerFiltersInner) UnmarshalJSON(d
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["operator"] {
+	case "eq", "neq", "gt", "gte", "lt", "lte", "in":
+	default:
+		return fmt.Errorf("invalid value for operator in V2QueryEventsAggregationRequestMetersInnerFiltersInner: %v", allProperties["operator"])
+	}
 	varV2QueryEventsAggregationRequestMetersInnerFiltersInner := _V2QueryEventsAggregationRequestMetersInnerFiltersInner{}
 
 	err = json.Unmarshal(data, &varV2QueryEventsAggregationRequestMetersInnerFiltersInner)

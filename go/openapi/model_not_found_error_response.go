@@ -204,6 +204,20 @@ func (o *NotFoundErrorResponse) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "invalid_request_error":
+	default:
+		return fmt.Errorf("invalid value for type in NotFoundErrorResponse: %v", allProperties["type"])
+	}
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["code"] {
+	case "resource_not_found":
+	default:
+		return fmt.Errorf("invalid value for code in NotFoundErrorResponse: %v", allProperties["code"])
+	}
 	varNotFoundErrorResponse := _NotFoundErrorResponse{}
 
 	err = json.Unmarshal(data, &varNotFoundErrorResponse)

@@ -26,6 +26,7 @@ echo ""
 echo "=== Generating Go client ==="
 (yes || true) | npx @openapitools/openapi-generator-cli generate \
   -g go \
+  -t "$SCRIPT_DIR/templates/go" \
   --git-user-id vayucode \
   --git-repo-id vayu-sdks/go \
   --additional-properties=prependFormOrBodyParameters=true,disallowAdditionalPropertiesIfNotPresent=false,enumClassPrefix=true,isGoSubmodule=true,withGoMod=false \

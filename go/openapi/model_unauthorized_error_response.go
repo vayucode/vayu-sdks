@@ -204,6 +204,20 @@ func (o *UnauthorizedErrorResponse) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["type"] {
+	case "authentication_error":
+	default:
+		return fmt.Errorf("invalid value for type in UnauthorizedErrorResponse: %v", allProperties["type"])
+	}
+	// Enforce inline enum values before oneOf matching. The Go generator uses
+	// plain strings for these fields, so decoding alone does not validate them.
+	switch allProperties["code"] {
+	case "authentication_failed":
+	default:
+		return fmt.Errorf("invalid value for code in UnauthorizedErrorResponse: %v", allProperties["code"])
+	}
 	varUnauthorizedErrorResponse := _UnauthorizedErrorResponse{}
 
 	err = json.Unmarshal(data, &varUnauthorizedErrorResponse)
